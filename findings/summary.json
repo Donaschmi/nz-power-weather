@@ -1,0 +1,2641 @@
+{
+ "counts": [
+  {
+   "prices": 29006383,
+   "nodes": 257,
+   "first": "2020-01-01",
+   "last": "2026-12-05"
+  }
+ ],
+ "yearly": [
+  {
+   "island": "NI",
+   "year": 2020,
+   "price": 112.9,
+   "spikes": 462,
+   "storage": -0.093,
+   "hydro": 0.244,
+   "thermal": 0.314,
+   "wind": 0.089
+  },
+  {
+   "island": "NI",
+   "year": 2021,
+   "price": 174.2,
+   "spikes": 2372,
+   "storage": -0.06,
+   "hydro": 0.244,
+   "thermal": 0.309,
+   "wind": 0.103
+  },
+  {
+   "island": "NI",
+   "year": 2022,
+   "price": 122.5,
+   "spikes": 501,
+   "storage": 0.156,
+   "hydro": 0.322,
+   "thermal": 0.222,
+   "wind": 0.115
+  },
+  {
+   "island": "NI",
+   "year": 2023,
+   "price": 129.1,
+   "spikes": 318,
+   "storage": 0.095,
+   "hydro": 0.321,
+   "thermal": 0.212,
+   "wind": 0.132
+  },
+  {
+   "island": "NI",
+   "year": 2024,
+   "price": 200.3,
+   "spikes": 3147,
+   "storage": -0.086,
+   "hydro": 0.25,
+   "thermal": 0.236,
+   "wind": 0.146
+  },
+  {
+   "island": "NI",
+   "year": 2025,
+   "price": 165.6,
+   "spikes": 2356,
+   "storage": -0.04,
+   "hydro": 0.263,
+   "thermal": 0.207,
+   "wind": 0.139
+  },
+  {
+   "island": "NI",
+   "year": 2026,
+   "price": 67.9,
+   "spikes": 44,
+   "storage": null,
+   "hydro": 0.276,
+   "thermal": 0.089,
+   "wind": 0.154
+  },
+  {
+   "island": "SI",
+   "year": 2020,
+   "price": 95.7,
+   "spikes": 320,
+   "storage": -0.093,
+   "hydro": 0.992,
+   "thermal": 0.0,
+   "wind": 0.008
+  },
+  {
+   "island": "SI",
+   "year": 2021,
+   "price": 159.2,
+   "spikes": 1956,
+   "storage": -0.06,
+   "hydro": 0.993,
+   "thermal": 0.0,
+   "wind": 0.007
+  },
+  {
+   "island": "SI",
+   "year": 2022,
+   "price": 108.1,
+   "spikes": 241,
+   "storage": 0.156,
+   "hydro": 0.995,
+   "thermal": 0.0,
+   "wind": 0.005
+  },
+  {
+   "island": "SI",
+   "year": 2023,
+   "price": 110.8,
+   "spikes": 138,
+   "storage": 0.095,
+   "hydro": 0.991,
+   "thermal": 0.0,
+   "wind": 0.009
+  },
+  {
+   "island": "SI",
+   "year": 2024,
+   "price": 192.3,
+   "spikes": 2742,
+   "storage": -0.086,
+   "hydro": 0.981,
+   "thermal": 0.0,
+   "wind": 0.019
+  },
+  {
+   "island": "SI",
+   "year": 2025,
+   "price": 158.2,
+   "spikes": 2237,
+   "storage": -0.04,
+   "hydro": 0.982,
+   "thermal": 0.0,
+   "wind": 0.016
+  },
+  {
+   "island": "SI",
+   "year": 2026,
+   "price": 50.8,
+   "spikes": 22,
+   "storage": null,
+   "hydro": 0.967,
+   "thermal": 0.0,
+   "wind": 0.028
+  }
+ ],
+ "monthly_si": [
+  {
+   "year": 2020,
+   "month": 1,
+   "price": 76.2,
+   "storage": 0.166
+  },
+  {
+   "year": 2020,
+   "month": 2,
+   "price": 37.8,
+   "storage": 0.175
+  },
+  {
+   "year": 2020,
+   "month": 3,
+   "price": 42.2,
+   "storage": 0.071
+  },
+  {
+   "year": 2020,
+   "month": 4,
+   "price": 42.1,
+   "storage": -0.034
+  },
+  {
+   "year": 2020,
+   "month": 5,
+   "price": 112.8,
+   "storage": -0.033
+  },
+  {
+   "year": 2020,
+   "month": 6,
+   "price": 150.8,
+   "storage": -0.208
+  },
+  {
+   "year": 2020,
+   "month": 7,
+   "price": 139.1,
+   "storage": -0.262
+  },
+  {
+   "year": 2020,
+   "month": 8,
+   "price": 107.4,
+   "storage": -0.365
+  },
+  {
+   "year": 2020,
+   "month": 9,
+   "price": 127.6,
+   "storage": -0.34
+  },
+  {
+   "year": 2020,
+   "month": 10,
+   "price": 113.8,
+   "storage": -0.125
+  },
+  {
+   "year": 2020,
+   "month": 11,
+   "price": 89.5,
+   "storage": 0.003
+  },
+  {
+   "year": 2020,
+   "month": 12,
+   "price": 106.5,
+   "storage": -0.15
+  },
+  {
+   "year": 2021,
+   "month": 1,
+   "price": 130.8,
+   "storage": -0.236
+  },
+  {
+   "year": 2021,
+   "month": 2,
+   "price": 237.4,
+   "storage": -0.27
+  },
+  {
+   "year": 2021,
+   "month": 3,
+   "price": 243.8,
+   "storage": -0.353
+  },
+  {
+   "year": 2021,
+   "month": 4,
+   "price": 261.2,
+   "storage": -0.403
+  },
+  {
+   "year": 2021,
+   "month": 5,
+   "price": 278.8,
+   "storage": -0.367
+  },
+  {
+   "year": 2021,
+   "month": 6,
+   "price": 244.1,
+   "storage": -0.28
+  },
+  {
+   "year": 2021,
+   "month": 7,
+   "price": 167.7,
+   "storage": -0.075
+  },
+  {
+   "year": 2021,
+   "month": 8,
+   "price": 96.4,
+   "storage": 0.103
+  },
+  {
+   "year": 2021,
+   "month": 9,
+   "price": 77.2,
+   "storage": 0.333
+  },
+  {
+   "year": 2021,
+   "month": 10,
+   "price": 55.8,
+   "storage": 0.342
+  },
+  {
+   "year": 2021,
+   "month": 11,
+   "price": 76.0,
+   "storage": 0.225
+  },
+  {
+   "year": 2021,
+   "month": 12,
+   "price": 50.0,
+   "storage": 0.239
+  },
+  {
+   "year": 2022,
+   "month": 1,
+   "price": 146.4,
+   "storage": 0.052
+  },
+  {
+   "year": 2022,
+   "month": 2,
+   "price": 109.9,
+   "storage": 0.078
+  },
+  {
+   "year": 2022,
+   "month": 3,
+   "price": 187.8,
+   "storage": -0.016
+  },
+  {
+   "year": 2022,
+   "month": 4,
+   "price": 195.8,
+   "storage": -0.153
+  },
+  {
+   "year": 2022,
+   "month": 5,
+   "price": 205.4,
+   "storage": -0.23
+  },
+  {
+   "year": 2022,
+   "month": 6,
+   "price": 154.1,
+   "storage": -0.143
+  },
+  {
+   "year": 2022,
+   "month": 7,
+   "price": 98.0,
+   "storage": 0.002
+  },
+  {
+   "year": 2022,
+   "month": 8,
+   "price": 40.3,
+   "storage": 0.458
+  },
+  {
+   "year": 2022,
+   "month": 9,
+   "price": 49.6,
+   "storage": 0.619
+  },
+  {
+   "year": 2022,
+   "month": 10,
+   "price": 66.6,
+   "storage": 0.401
+  },
+  {
+   "year": 2022,
+   "month": 11,
+   "price": 29.9,
+   "storage": 0.485
+  },
+  {
+   "year": 2022,
+   "month": 12,
+   "price": 12.7,
+   "storage": 0.323
+  },
+  {
+   "year": 2023,
+   "month": 1,
+   "price": 109.9,
+   "storage": 0.062
+  },
+  {
+   "year": 2023,
+   "month": 2,
+   "price": 140.1,
+   "storage": 0.06
+  },
+  {
+   "year": 2023,
+   "month": 3,
+   "price": 131.1,
+   "storage": 0.122
+  },
+  {
+   "year": 2023,
+   "month": 4,
+   "price": 75.8,
+   "storage": 0.182
+  },
+  {
+   "year": 2023,
+   "month": 5,
+   "price": 55.1,
+   "storage": 0.299
+  },
+  {
+   "year": 2023,
+   "month": 6,
+   "price": 70.4,
+   "storage": 0.376
+  },
+  {
+   "year": 2023,
+   "month": 7,
+   "price": 107.3,
+   "storage": 0.201
+  },
+  {
+   "year": 2023,
+   "month": 8,
+   "price": 130.7,
+   "storage": 0.024
+  },
+  {
+   "year": 2023,
+   "month": 9,
+   "price": 108.4,
+   "storage": -0.05
+  },
+  {
+   "year": 2023,
+   "month": 10,
+   "price": 107.2,
+   "storage": 0.081
+  },
+  {
+   "year": 2023,
+   "month": 11,
+   "price": 127.1,
+   "storage": -0.032
+  },
+  {
+   "year": 2023,
+   "month": 12,
+   "price": 167.4,
+   "storage": -0.191
+  },
+  {
+   "year": 2024,
+   "month": 1,
+   "price": 180.7,
+   "storage": -0.159
+  },
+  {
+   "year": 2024,
+   "month": 2,
+   "price": 131.6,
+   "storage": -0.033
+  },
+  {
+   "year": 2024,
+   "month": 3,
+   "price": 219.6,
+   "storage": -0.123
+  },
+  {
+   "year": 2024,
+   "month": 4,
+   "price": 210.1,
+   "storage": -0.073
+  },
+  {
+   "year": 2024,
+   "month": 5,
+   "price": 283.4,
+   "storage": -0.141
+  },
+  {
+   "year": 2024,
+   "month": 6,
+   "price": 260.2,
+   "storage": -0.32
+  },
+  {
+   "year": 2024,
+   "month": 7,
+   "price": 369.6,
+   "storage": -0.413
+  },
+  {
+   "year": 2024,
+   "month": 8,
+   "price": 475.7,
+   "storage": -0.509
+  },
+  {
+   "year": 2024,
+   "month": 9,
+   "price": 70.2,
+   "storage": 0.007
+  },
+  {
+   "year": 2024,
+   "month": 10,
+   "price": 51.5,
+   "storage": 0.138
+  },
+  {
+   "year": 2024,
+   "month": 11,
+   "price": 24.2,
+   "storage": 0.314
+  },
+  {
+   "year": 2024,
+   "month": 12,
+   "price": 19.8,
+   "storage": 0.293
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "price": 108.3,
+   "storage": 0.069
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "price": 239.6,
+   "storage": -0.15
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "price": 290.3,
+   "storage": -0.26
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "price": 324.5,
+   "storage": -0.224
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "price": 199.9,
+   "storage": -0.146
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "price": 121.0,
+   "storage": -0.093
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "price": 99.7,
+   "storage": -0.028
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "price": 171.5,
+   "storage": -0.201
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "price": 111.4,
+   "storage": -0.133
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "price": 27.2,
+   "storage": 0.26
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "price": 54.3,
+   "storage": 0.461
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "price": 1.9,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "price": 37.5,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "price": 142.1,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "price": 98.9,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "price": 74.3,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "price": 35.1,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "price": 44.0,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "price": 62.2,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "price": 23.2,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "price": 23.0,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "price": 20.4,
+   "storage": null
+  },
+  {
+   "year": 2026,
+   "month": 12,
+   "price": 10.6,
+   "storage": null
+  }
+ ],
+ "corr": [
+  {
+   "island": "NI",
+   "storage": -0.584,
+   "wind": -0.287,
+   "temp": -0.105,
+   "rain28": -0.323,
+   "demand": 0.333
+  },
+  {
+   "island": "SI",
+   "storage": -0.624,
+   "wind": -0.26,
+   "temp": -0.131,
+   "rain28": -0.34,
+   "demand": 0.275
+  }
+ ],
+ "storage_quintile": "Parser Error: syntax error at or near \"days\"\n\nLINE 1: select island, ntile5, count(*) days, round(avg(avg_price_nzd_mwh),1) price, round(median...\n                                        ^^^^",
+ "wind_quintile": [
+  {
+   "island": "NI",
+   "season": "autumn",
+   "ntile5": 1,
+   "price": 216.2
+  },
+  {
+   "island": "NI",
+   "season": "autumn",
+   "ntile5": 2,
+   "price": 191.2
+  },
+  {
+   "island": "NI",
+   "season": "autumn",
+   "ntile5": 3,
+   "price": 185.0
+  },
+  {
+   "island": "NI",
+   "season": "autumn",
+   "ntile5": 4,
+   "price": 177.5
+  },
+  {
+   "island": "NI",
+   "season": "autumn",
+   "ntile5": 5,
+   "price": 160.0
+  },
+  {
+   "island": "NI",
+   "season": "spring",
+   "ntile5": 1,
+   "price": 103.4
+  },
+  {
+   "island": "NI",
+   "season": "spring",
+   "ntile5": 2,
+   "price": 93.7
+  },
+  {
+   "island": "NI",
+   "season": "spring",
+   "ntile5": 3,
+   "price": 85.0
+  },
+  {
+   "island": "NI",
+   "season": "spring",
+   "ntile5": 4,
+   "price": 81.5
+  },
+  {
+   "island": "NI",
+   "season": "spring",
+   "ntile5": 5,
+   "price": 62.4
+  },
+  {
+   "island": "NI",
+   "season": "summer",
+   "ntile5": 1,
+   "price": 171.2
+  },
+  {
+   "island": "NI",
+   "season": "summer",
+   "ntile5": 2,
+   "price": 137.3
+  },
+  {
+   "island": "NI",
+   "season": "summer",
+   "ntile5": 3,
+   "price": 130.4
+  },
+  {
+   "island": "NI",
+   "season": "summer",
+   "ntile5": 4,
+   "price": 99.9
+  },
+  {
+   "island": "NI",
+   "season": "summer",
+   "ntile5": 5,
+   "price": 76.2
+  },
+  {
+   "island": "NI",
+   "season": "winter",
+   "ntile5": 1,
+   "price": 206.9
+  },
+  {
+   "island": "NI",
+   "season": "winter",
+   "ntile5": 2,
+   "price": 161.7
+  },
+  {
+   "island": "NI",
+   "season": "winter",
+   "ntile5": 3,
+   "price": 174.4
+  },
+  {
+   "island": "NI",
+   "season": "winter",
+   "ntile5": 4,
+   "price": 148.4
+  },
+  {
+   "island": "NI",
+   "season": "winter",
+   "ntile5": 5,
+   "price": 112.4
+  },
+  {
+   "island": "SI",
+   "season": "autumn",
+   "ntile5": 1,
+   "price": 198.1
+  },
+  {
+   "island": "SI",
+   "season": "autumn",
+   "ntile5": 2,
+   "price": 178.0
+  },
+  {
+   "island": "SI",
+   "season": "autumn",
+   "ntile5": 3,
+   "price": 175.3
+  },
+  {
+   "island": "SI",
+   "season": "autumn",
+   "ntile5": 4,
+   "price": 169.4
+  },
+  {
+   "island": "SI",
+   "season": "autumn",
+   "ntile5": 5,
+   "price": 154.2
+  },
+  {
+   "island": "SI",
+   "season": "spring",
+   "ntile5": 1,
+   "price": 80.4
+  },
+  {
+   "island": "SI",
+   "season": "spring",
+   "ntile5": 2,
+   "price": 73.7
+  },
+  {
+   "island": "SI",
+   "season": "spring",
+   "ntile5": 3,
+   "price": 68.8
+  },
+  {
+   "island": "SI",
+   "season": "spring",
+   "ntile5": 4,
+   "price": 65.5
+  },
+  {
+   "island": "SI",
+   "season": "spring",
+   "ntile5": 5,
+   "price": 52.6
+  },
+  {
+   "island": "SI",
+   "season": "summer",
+   "ntile5": 1,
+   "price": 145.0
+  },
+  {
+   "island": "SI",
+   "season": "summer",
+   "ntile5": 2,
+   "price": 118.5
+  },
+  {
+   "island": "SI",
+   "season": "summer",
+   "ntile5": 3,
+   "price": 111.9
+  },
+  {
+   "island": "SI",
+   "season": "summer",
+   "ntile5": 4,
+   "price": 88.2
+  },
+  {
+   "island": "SI",
+   "season": "summer",
+   "ntile5": 5,
+   "price": 65.2
+  },
+  {
+   "island": "SI",
+   "season": "winter",
+   "ntile5": 1,
+   "price": 194.2
+  },
+  {
+   "island": "SI",
+   "season": "winter",
+   "ntile5": 2,
+   "price": 150.0
+  },
+  {
+   "island": "SI",
+   "season": "winter",
+   "ntile5": 3,
+   "price": 162.4
+  },
+  {
+   "island": "SI",
+   "season": "winter",
+   "ntile5": 4,
+   "price": 138.4
+  },
+  {
+   "island": "SI",
+   "season": "winter",
+   "ntile5": 5,
+   "price": 103.7
+  }
+ ],
+ "temp_quintile_winter": [
+  {
+   "island": "NI",
+   "ntile5": 1,
+   "price": 222.7,
+   "t": 8.6
+  },
+  {
+   "island": "NI",
+   "ntile5": 2,
+   "price": 183.9,
+   "t": 10.3
+  },
+  {
+   "island": "NI",
+   "ntile5": 3,
+   "price": 138.2,
+   "t": 11.4
+  },
+  {
+   "island": "NI",
+   "ntile5": 4,
+   "price": 139.3,
+   "t": 12.4
+  },
+  {
+   "island": "NI",
+   "ntile5": 5,
+   "price": 119.9,
+   "t": 14.0
+  },
+  {
+   "island": "SI",
+   "ntile5": 1,
+   "price": 175.3,
+   "t": 4.7
+  },
+  {
+   "island": "SI",
+   "ntile5": 2,
+   "price": 165.9,
+   "t": 6.3
+  },
+  {
+   "island": "SI",
+   "ntile5": 3,
+   "price": 164.4,
+   "t": 7.5
+  },
+  {
+   "island": "SI",
+   "ntile5": 4,
+   "price": 148.9,
+   "t": 8.6
+  },
+  {
+   "island": "SI",
+   "ntile5": 5,
+   "price": 94.1,
+   "t": 10.7
+  }
+ ],
+ "regimes": [
+  {
+   "island": "NI",
+   "grouping": "stress factors: 0",
+   "sort_key": 0,
+   "weeks": 122,
+   "avg_price_nzd_mwh": 109.75682764950955,
+   "avg_price_vs_month_norm": -0.22136855671198616,
+   "share_of_weeks_with_spikes": 0.5163934426229508,
+   "spike_period_share": 0.04413702239789196
+  },
+  {
+   "island": "NI",
+   "grouping": "stress factors: 1",
+   "sort_key": 1,
+   "weeks": 139,
+   "avg_price_nzd_mwh": 146.1230630401269,
+   "avg_price_vs_month_norm": 0.033989479653527895,
+   "share_of_weeks_with_spikes": 0.5971223021582733,
+   "spike_period_share": 0.09193679612897701
+  },
+  {
+   "island": "NI",
+   "grouping": "stress factors: 2",
+   "sort_key": 2,
+   "weeks": 73,
+   "avg_price_nzd_mwh": 164.04733354249979,
+   "avg_price_vs_month_norm": 0.19878858053691434,
+   "share_of_weeks_with_spikes": 0.6986301369863014,
+   "spike_period_share": 0.09217284957195271
+  },
+  {
+   "island": "NI",
+   "grouping": "stress factors: 3",
+   "sort_key": 3,
+   "weeks": 21,
+   "avg_price_nzd_mwh": 193.3010459750567,
+   "avg_price_vs_month_norm": 0.3700409460870086,
+   "share_of_weeks_with_spikes": 0.6666666666666666,
+   "spike_period_share": 0.11844715216775291
+  },
+  {
+   "island": "NI",
+   "grouping": "normal",
+   "sort_key": 10,
+   "weeks": 122,
+   "avg_price_nzd_mwh": 109.75682764950955,
+   "avg_price_vs_month_norm": -0.22136855671198616,
+   "share_of_weeks_with_spikes": 0.5163934426229508,
+   "spike_period_share": 0.04413702239789196
+  },
+  {
+   "island": "NI",
+   "grouping": "dry",
+   "sort_key": 11,
+   "weeks": 44,
+   "avg_price_nzd_mwh": 179.82633793290043,
+   "avg_price_vs_month_norm": 0.2555722560167205,
+   "share_of_weeks_with_spikes": 0.6363636363636364,
+   "spike_period_share": 0.14109848484848486
+  },
+  {
+   "island": "NI",
+   "grouping": "cold",
+   "sort_key": 11,
+   "weeks": 46,
+   "avg_price_nzd_mwh": 121.40828334796112,
+   "avg_price_vs_month_norm": -0.13375277177022563,
+   "share_of_weeks_with_spikes": 0.6086956521739131,
+   "spike_period_share": 0.050142339544513456
+  },
+  {
+   "island": "NI",
+   "grouping": "calm",
+   "sort_key": 11,
+   "weeks": 49,
+   "avg_price_nzd_mwh": 139.06052774538387,
+   "avg_price_vs_month_norm": -0.0075104916625500255,
+   "share_of_weeks_with_spikes": 0.5510204081632653,
+   "spike_period_share": 0.08702781489129115
+  },
+  {
+   "island": "NI",
+   "grouping": "calm + cold",
+   "sort_key": 12,
+   "weeks": 24,
+   "avg_price_nzd_mwh": 155.92314484126982,
+   "avg_price_vs_month_norm": 0.09535005579986462,
+   "share_of_weeks_with_spikes": 0.75,
+   "spike_period_share": 0.05406746031746032
+  },
+  {
+   "island": "NI",
+   "grouping": "cold + dry",
+   "sort_key": 12,
+   "weeks": 21,
+   "avg_price_nzd_mwh": 148.2214399092971,
+   "avg_price_vs_month_norm": 0.19745133717270433,
+   "share_of_weeks_with_spikes": 0.6666666666666666,
+   "spike_period_share": 0.050595238095238096
+  },
+  {
+   "island": "NI",
+   "grouping": "calm + dry",
+   "sort_key": 12,
+   "weeks": 28,
+   "avg_price_nzd_mwh": 182.88034408274186,
+   "avg_price_vs_month_norm": 0.2884531056918287,
+   "share_of_weeks_with_spikes": 0.6785714285714286,
+   "spike_period_share": 0.15600425079702443
+  },
+  {
+   "island": "NI",
+   "grouping": "calm + cold + dry",
+   "sort_key": 13,
+   "weeks": 21,
+   "avg_price_nzd_mwh": 193.3010459750567,
+   "avg_price_vs_month_norm": 0.3700409460870086,
+   "share_of_weeks_with_spikes": 0.6666666666666666,
+   "spike_period_share": 0.11844715216775291
+  },
+  {
+   "island": "SI",
+   "grouping": "stress factors: 0",
+   "sort_key": 0,
+   "weeks": 115,
+   "avg_price_nzd_mwh": 104.89346462912954,
+   "avg_price_vs_month_norm": -0.17848735694040394,
+   "share_of_weeks_with_spikes": 0.3826086956521739,
+   "spike_period_share": 0.045482785399948225
+  },
+  {
+   "island": "SI",
+   "grouping": "stress factors: 1",
+   "sort_key": 1,
+   "weeks": 145,
+   "avg_price_nzd_mwh": 116.6579431773399,
+   "avg_price_vs_month_norm": -0.07953497610290013,
+   "share_of_weeks_with_spikes": 0.4068965517241379,
+   "spike_period_share": 0.053277510979764395
+  },
+  {
+   "island": "SI",
+   "grouping": "stress factors: 2",
+   "sort_key": 2,
+   "weeks": 74,
+   "avg_price_nzd_mwh": 162.04650541869503,
+   "avg_price_vs_month_norm": 0.3119680159499443,
+   "share_of_weeks_with_spikes": 0.5945945945945946,
+   "spike_period_share": 0.10315289954154266
+  },
+  {
+   "island": "SI",
+   "grouping": "stress factors: 3",
+   "sort_key": 3,
+   "weeks": 21,
+   "avg_price_nzd_mwh": 180.32112001133785,
+   "avg_price_vs_month_norm": 0.4272849715605268,
+   "share_of_weeks_with_spikes": 0.6666666666666666,
+   "spike_period_share": 0.10456219892320771
+  },
+  {
+   "island": "SI",
+   "grouping": "normal",
+   "sort_key": 10,
+   "weeks": 115,
+   "avg_price_nzd_mwh": 104.89346462912954,
+   "avg_price_vs_month_norm": -0.17848735694040394,
+   "share_of_weeks_with_spikes": 0.3826086956521739,
+   "spike_period_share": 0.045482785399948225
+  },
+  {
+   "island": "SI",
+   "grouping": "calm",
+   "sort_key": 11,
+   "weeks": 47,
+   "avg_price_nzd_mwh": 117.1470554711246,
+   "avg_price_vs_month_norm": -0.06592018226449908,
+   "share_of_weeks_with_spikes": 0.40425531914893614,
+   "spike_period_share": 0.04837279979739142
+  },
+  {
+   "island": "SI",
+   "grouping": "cold",
+   "sort_key": 11,
+   "weeks": 53,
+   "avg_price_nzd_mwh": 84.31787407906559,
+   "avg_price_vs_month_norm": -0.33020713275877267,
+   "share_of_weeks_with_spikes": 0.2830188679245283,
+   "spike_period_share": 0.016281158769368965
+  },
+  {
+   "island": "SI",
+   "grouping": "dry",
+   "sort_key": 11,
+   "weeks": 45,
+   "avg_price_nzd_mwh": 154.23650727513228,
+   "avg_price_vs_month_norm": 0.20148122372724186,
+   "share_of_weeks_with_spikes": 0.5555555555555556,
+   "spike_period_share": 0.10198412698412698
+  },
+  {
+   "island": "SI",
+   "grouping": "cold + dry",
+   "sort_key": 12,
+   "weeks": 20,
+   "avg_price_nzd_mwh": 168.46594642857147,
+   "avg_price_vs_month_norm": 0.48464282177209245,
+   "share_of_weeks_with_spikes": 0.55,
+   "spike_period_share": 0.08348214285714285
+  },
+  {
+   "island": "SI",
+   "grouping": "calm + dry",
+   "sort_key": 12,
+   "weeks": 28,
+   "avg_price_nzd_mwh": 173.20237571539488,
+   "avg_price_vs_month_norm": 0.35692236821654977,
+   "share_of_weeks_with_spikes": 0.6071428571428571,
+   "spike_period_share": 0.1295430393198725
+  },
+  {
+   "island": "SI",
+   "grouping": "calm + cold",
+   "sort_key": 12,
+   "weeks": 26,
+   "avg_price_nzd_mwh": 145.09445970695967,
+   "avg_price_vs_month_norm": 0.13072886287656277,
+   "share_of_weeks_with_spikes": 0.6153846153846154,
+   "spike_period_share": 0.08985805860805861
+  },
+  {
+   "island": "SI",
+   "grouping": "calm + cold + dry",
+   "sort_key": 13,
+   "weeks": 21,
+   "avg_price_nzd_mwh": 180.32112001133785,
+   "avg_price_vs_month_norm": 0.4272849715605268,
+   "share_of_weeks_with_spikes": 0.6666666666666666,
+   "spike_period_share": 0.10456219892320771
+  }
+ ],
+ "scores": [
+  {
+   "island": "NI",
+   "period": "2021",
+   "method": "model",
+   "days": 365,
+   "mae": 34.54083163781965,
+   "rmse": 50.05588483198931,
+   "skill_vs_naive": -0.07600154084009114,
+   "skill_vs_seasonal_naive": 0.4345177186919482
+  },
+  {
+   "island": "NI",
+   "period": "2021",
+   "method": "naive",
+   "days": 365,
+   "mae": 32.10109867579911,
+   "rmse": 44.925729674242135,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.4744595989457878
+  },
+  {
+   "island": "NI",
+   "period": "2021",
+   "method": "seasonal_naive",
+   "days": 365,
+   "mae": 61.08207591919791,
+   "rmse": 82.11122381941871,
+   "skill_vs_naive": -0.9028032820959941,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "NI",
+   "period": "2022",
+   "method": "model",
+   "days": 365,
+   "mae": 25.810024585253217,
+   "rmse": 35.454994603908354,
+   "skill_vs_naive": 0.09166097100116444,
+   "skill_vs_seasonal_naive": 0.46658358785418586
+  },
+  {
+   "island": "NI",
+   "period": "2022",
+   "method": "naive",
+   "days": 365,
+   "mae": 28.41452779332936,
+   "rmse": 41.65792110198596,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.4127562560713244
+  },
+  {
+   "island": "NI",
+   "period": "2022",
+   "method": "seasonal_naive",
+   "days": 365,
+   "mae": 48.38625883561644,
+   "rmse": 65.23990317274547,
+   "skill_vs_naive": -0.7028704185249799,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "NI",
+   "period": "2023",
+   "method": "model",
+   "days": 365,
+   "mae": 29.65916845298824,
+   "rmse": 40.41501913679713,
+   "skill_vs_naive": -0.1561710251482178,
+   "skill_vs_seasonal_naive": 0.29050769664623977
+  },
+  {
+   "island": "NI",
+   "period": "2023",
+   "method": "naive",
+   "days": 365,
+   "mae": 25.652924876910856,
+   "rmse": 39.64807814411448,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.3863431205925565
+  },
+  {
+   "island": "NI",
+   "period": "2023",
+   "method": "seasonal_naive",
+   "days": 365,
+   "mae": 41.80336884951361,
+   "rmse": 61.69382508212341,
+   "skill_vs_naive": -0.6295751478670217,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "NI",
+   "period": "2024",
+   "method": "model",
+   "days": 366,
+   "mae": 38.8954564025344,
+   "rmse": 57.852692883492715,
+   "skill_vs_naive": -0.022880893952304637,
+   "skill_vs_seasonal_naive": 0.47444533579573944
+  },
+  {
+   "island": "NI",
+   "period": "2024",
+   "method": "naive",
+   "days": 366,
+   "mae": 38.02540122950819,
+   "rmse": 58.883824470211266,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.4862015046800098
+  },
+  {
+   "island": "NI",
+   "period": "2024",
+   "method": "seasonal_naive",
+   "days": 366,
+   "mae": 74.0083935158787,
+   "rmse": 113.40017210793563,
+   "skill_vs_naive": -0.9462883000021378,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "NI",
+   "period": "2025",
+   "method": "model",
+   "days": 335,
+   "mae": 32.51246272904787,
+   "rmse": 42.90484784387623,
+   "skill_vs_naive": -0.11118371891732548,
+   "skill_vs_seasonal_naive": 0.37761783043170527
+  },
+  {
+   "island": "NI",
+   "period": "2025",
+   "method": "naive",
+   "days": 335,
+   "mae": 29.259304447626512,
+   "rmse": 42.00960152566664,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.4398926487379524
+  },
+  {
+   "island": "NI",
+   "period": "2025",
+   "method": "seasonal_naive",
+   "days": 335,
+   "mae": 52.2387438438341,
+   "rmse": 68.20993068537244,
+   "skill_vs_naive": -0.7853720322484172,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "NI",
+   "period": "2026",
+   "method": "model",
+   "days": 332,
+   "mae": 20.302982875959625,
+   "rmse": 33.06249325497098,
+   "skill_vs_naive": 0.15744318038309857,
+   "skill_vs_seasonal_naive": 0.46974776659621087
+  },
+  {
+   "island": "NI",
+   "period": "2026",
+   "method": "naive",
+   "days": 332,
+   "mae": 24.096870861707703,
+   "rmse": 38.87981253357622,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.37066293802608197
+  },
+  {
+   "island": "NI",
+   "period": "2026",
+   "method": "seasonal_naive",
+   "days": 332,
+   "mae": 38.289292523354305,
+   "rmse": 53.47589849557634,
+   "skill_vs_naive": -0.5889736365811611,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "NI",
+   "period": "all",
+   "method": "model",
+   "days": 2128,
+   "mae": 30.413328122430798,
+   "rmse": 44.289726712214815,
+   "skill_vs_naive": -0.024509393720047123,
+   "skill_vs_seasonal_naive": 0.42478608581793986
+  },
+  {
+   "island": "NI",
+   "period": "all",
+   "method": "naive",
+   "days": 2128,
+   "mae": 29.685748426374516,
+   "rmse": 44.98453098668106,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.4385469594442386
+  },
+  {
+   "island": "NI",
+   "period": "all",
+   "method": "seasonal_naive",
+   "days": 2128,
+   "mae": 52.87307447295984,
+   "rmse": 77.00823136569943,
+   "skill_vs_naive": -0.7810928568667779,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "SI",
+   "period": "2021",
+   "method": "model",
+   "days": 365,
+   "mae": 33.27876086411689,
+   "rmse": 50.540757411941485,
+   "skill_vs_naive": -0.17534750873309268,
+   "skill_vs_seasonal_naive": 0.40827117394641077
+  },
+  {
+   "island": "SI",
+   "period": "2021",
+   "method": "naive",
+   "days": 365,
+   "mae": 28.313975753424682,
+   "rmse": 39.56803435101507,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.4965498955356499
+  },
+  {
+   "island": "SI",
+   "period": "2021",
+   "method": "seasonal_naive",
+   "days": 365,
+   "mae": 56.23988455330557,
+   "rmse": 76.19300453096618,
+   "skill_vs_naive": -0.9862941553343367,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "SI",
+   "period": "2022",
+   "method": "model",
+   "days": 365,
+   "mae": 21.65801667280344,
+   "rmse": 29.898212064444216,
+   "skill_vs_naive": 0.043942506691888705,
+   "skill_vs_seasonal_naive": 0.5043968319937255
+  },
+  {
+   "island": "SI",
+   "period": "2022",
+   "method": "naive",
+   "days": 365,
+   "mae": 22.653466788763144,
+   "rmse": 33.39219144653349,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.48161781956082106
+  },
+  {
+   "island": "SI",
+   "period": "2022",
+   "method": "seasonal_naive",
+   "days": 365,
+   "mae": 43.70031926940638,
+   "rmse": 59.26571504084243,
+   "skill_vs_naive": -0.9290786561235369,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "SI",
+   "period": "2023",
+   "method": "model",
+   "days": 365,
+   "mae": 26.744482140128568,
+   "rmse": 36.90714929901938,
+   "skill_vs_naive": -0.20562964436844378,
+   "skill_vs_seasonal_naive": 0.3535726353911791
+  },
+  {
+   "island": "SI",
+   "period": "2023",
+   "method": "naive",
+   "days": 365,
+   "mae": 22.182999783601357,
+   "rmse": 34.874584393228766,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.46382592064792416
+  },
+  {
+   "island": "SI",
+   "period": "2023",
+   "method": "seasonal_naive",
+   "days": 365,
+   "mae": 41.372756792733746,
+   "rmse": 59.91103031897942,
+   "skill_vs_naive": -0.8650659151752007,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "SI",
+   "period": "2024",
+   "method": "model",
+   "days": 366,
+   "mae": 35.19877375736104,
+   "rmse": 53.7203181857142,
+   "skill_vs_naive": -0.13652671303796593,
+   "skill_vs_seasonal_naive": 0.4756081915284879
+  },
+  {
+   "island": "SI",
+   "period": "2024",
+   "method": "naive",
+   "days": 366,
+   "mae": 30.970476411657575,
+   "rmse": 49.79431578982467,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.5386014226891342
+  },
+  {
+   "island": "SI",
+   "period": "2024",
+   "method": "seasonal_naive",
+   "days": 366,
+   "mae": 67.12304271105569,
+   "rmse": 107.77485911378915,
+   "skill_vs_naive": -1.1673235444899372,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "SI",
+   "period": "2025",
+   "method": "model",
+   "days": 335,
+   "mae": 31.736567331313424,
+   "rmse": 42.26920281228104,
+   "skill_vs_naive": -0.24709191199339386,
+   "skill_vs_seasonal_naive": 0.35517112380315585
+  },
+  {
+   "island": "SI",
+   "period": "2025",
+   "method": "naive",
+   "days": 335,
+   "mae": 25.448458951661888,
+   "rmse": 36.20040154758887,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.4829339602033599
+  },
+  {
+   "island": "SI",
+   "period": "2025",
+   "method": "seasonal_naive",
+   "days": 335,
+   "mae": 49.217038043478276,
+   "rmse": 64.86378563330712,
+   "skill_vs_naive": -0.9339889357136968,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "SI",
+   "period": "2026",
+   "method": "model",
+   "days": 332,
+   "mae": 13.384031333670958,
+   "rmse": 22.659046789362602,
+   "skill_vs_naive": 0.08517676530589002,
+   "skill_vs_seasonal_naive": 0.4725319316708828
+  },
+  {
+   "island": "SI",
+   "period": "2026",
+   "method": "naive",
+   "days": 332,
+   "mae": 14.630182997206214,
+   "rmse": 25.609807182987307,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.4234207786540456
+  },
+  {
+   "island": "SI",
+   "period": "2026",
+   "method": "seasonal_naive",
+   "days": 332,
+   "mae": 25.374107244194168,
+   "rmse": 37.44471315920634,
+   "skill_vs_naive": -0.7343670444204025,
+   "skill_vs_seasonal_naive": 0.0
+  },
+  {
+   "island": "SI",
+   "period": "all",
+   "method": "model",
+   "days": 2128,
+   "mae": 27.146179063824356,
+   "rmse": 41.02151863664779,
+   "skill_vs_naive": -0.12351722430626721,
+   "skill_vs_seasonal_naive": 0.42836829834642753
+  },
+  {
+   "island": "SI",
+   "period": "all",
+   "method": "naive",
+   "days": 2128,
+   "mae": 24.161782727083846,
+   "rmse": 37.46366669135466,
+   "skill_vs_naive": 0.0,
+   "skill_vs_seasonal_naive": 0.49121233810497644
+  },
+  {
+   "island": "SI",
+   "period": "all",
+   "method": "seasonal_naive",
+   "days": 2128,
+   "mae": 47.48893209613456,
+   "rmse": 71.36616868065049,
+   "skill_vs_naive": -0.965456466211098,
+   "skill_vs_seasonal_naive": 0.0
+  }
+ ],
+ "drivers": [
+  {
+   "island": "NI",
+   "driver": "catchment_precip_28d_mm",
+   "description": "Rain over hydro catchments, past 4 weeks",
+   "coef": -0.19858996992346817,
+   "std_err": 0.04251171146842863,
+   "t_stat": -4.671417900240296,
+   "pct_effect": -0.18011399765889724,
+   "pct_effect_low": -0.24566063377486935,
+   "pct_effect_high": -0.10887183284790358,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.5913790295480443,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "NI",
+   "driver": "demand_gwh",
+   "description": "Grid demand",
+   "coef": 0.7554458436450258,
+   "std_err": 0.0862984083571269,
+   "t_stat": 8.753879220098474,
+   "pct_effect": 1.1285603169231444,
+   "pct_effect_low": 0.7973277226482518,
+   "pct_effect_high": 1.5208363314533133,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.5913790295480443,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "NI",
+   "driver": "is_public_holiday",
+   "description": "Public holiday",
+   "coef": 0.026457076055456587,
+   "std_err": 0.18763628804256402,
+   "t_stat": 0.14100191562868147,
+   "pct_effect": 0.026810171572876573,
+   "pct_effect_low": -0.28916152037361564,
+   "pct_effect_high": 0.4832330531679703,
+   "unit": "yes vs no",
+   "n_days": 2161,
+   "r_squared": 0.5913790295480443,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "NI",
+   "driver": "is_weekend",
+   "description": "Weekend",
+   "coef": 0.3613123079919957,
+   "std_err": 0.0842951417878088,
+   "t_stat": 4.28627676908719,
+   "pct_effect": 0.43521161895204297,
+   "pct_effect_low": 0.21664105751613572,
+   "pct_effect_high": 0.693048560583881,
+   "unit": "yes vs no",
+   "n_days": 2161,
+   "r_squared": 0.5913790295480443,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "NI",
+   "driver": "load_temperature_c",
+   "description": "Temperature at the load centres",
+   "coef": 0.1248328827845739,
+   "std_err": 0.06014338633326189,
+   "t_stat": 2.075587864189415,
+   "pct_effect": 0.13295910027518176,
+   "pct_effect_low": 0.006976065742237969,
+   "pct_effect_high": 0.2747039046555846,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.5913790295480443,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "NI",
+   "driver": "storage_anomaly_pct",
+   "description": "Hydro storage vs normal for the date",
+   "coef": -0.5368936142874441,
+   "std_err": 0.04124404222054991,
+   "t_stat": -13.017482898898207,
+   "pct_effect": -0.41543869221404783,
+   "pct_effect_low": -0.46083408588251773,
+   "pct_effect_high": -0.3662212064726984,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.5913790295480443,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "NI",
+   "driver": "wind_100m_ms",
+   "description": "Wind at the wind farms",
+   "coef": -0.15973991170443708,
+   "std_err": 0.02792053947270344,
+   "t_stat": -5.721232996253781,
+   "pct_effect": -0.1476345495836171,
+   "pct_effect_low": -0.19302627416778506,
+   "pct_effect_high": -0.09968957128774969,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.5913790295480443,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "SI",
+   "driver": "catchment_precip_28d_mm",
+   "description": "Rain over hydro catchments, past 4 weeks",
+   "coef": -0.1971343355932314,
+   "std_err": 0.048484253930146166,
+   "t_stat": -4.065945531042991,
+   "pct_effect": -0.17891967440893175,
+   "pct_effect_low": -0.2533535307632072,
+   "pct_effect_high": -0.09706544013814078,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.6032960805697788,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "SI",
+   "driver": "demand_gwh",
+   "description": "Grid demand",
+   "coef": 0.36443665282417675,
+   "std_err": 0.0515245392787126,
+   "t_stat": 7.073069607722703,
+   "pct_effect": 0.43970272718886694,
+   "pct_effect_low": 0.30141034325486493,
+   "pct_effect_high": 0.5926905402419564,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.6032960805697788,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "SI",
+   "driver": "is_public_holiday",
+   "description": "Public holiday",
+   "coef": -0.29313669681318555,
+   "std_err": 0.1757679096834523,
+   "t_stat": -1.6677486655050262,
+   "pct_effect": -0.25407983118220345,
+   "pct_effect_low": -0.47146264753499323,
+   "pct_effect_high": 0.05271064694714811,
+   "unit": "yes vs no",
+   "n_days": 2161,
+   "r_squared": 0.6032960805697788,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "SI",
+   "driver": "is_weekend",
+   "description": "Weekend",
+   "coef": -0.011452476240435662,
+   "std_err": 0.05940826623969768,
+   "t_stat": -0.19277580318920182,
+   "pct_effect": -0.01138714626890125,
+   "pct_effect_low": -0.12005218822554786,
+   "pct_effect_high": 0.1106969771212547,
+   "unit": "yes vs no",
+   "n_days": 2161,
+   "r_squared": 0.6032960805697788,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "SI",
+   "driver": "load_temperature_c",
+   "description": "Temperature at the load centres",
+   "coef": 0.022563407388347737,
+   "std_err": 0.04721824535376706,
+   "t_stat": 0.47785357586456,
+   "pct_effect": 0.022819886446116877,
+   "pct_effect_low": -0.06759159128471237,
+   "pct_effect_high": 0.12199816124684304,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.6032960805697788,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "SI",
+   "driver": "storage_anomaly_pct",
+   "description": "Hydro storage vs normal for the date",
+   "coef": -0.7044577243637785,
+   "std_err": 0.043422372612880684,
+   "t_stat": -16.223381680318646,
+   "pct_effect": -0.5056234100397656,
+   "pct_effect_low": -0.5459580002172916,
+   "pct_effect_high": -0.46170571705332,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.6032960805697788,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  },
+  {
+   "island": "SI",
+   "driver": "wind_100m_ms",
+   "description": "Wind at the wind farms",
+   "coef": -0.19574934915468453,
+   "std_err": 0.029473809953076226,
+   "t_stat": -6.641467440630419,
+   "pct_effect": -0.17778170143636696,
+   "pct_effect_low": -0.22393423731590967,
+   "pct_effect_high": -0.12888447989932872,
+   "unit": "1 SD",
+   "n_days": 2161,
+   "r_squared": 0.6032960805697788,
+   "first_date": "2020-01-01 00:00:00",
+   "last_date": "2025-11-30 00:00:00"
+  }
+ ],
+ "top_days": [
+  {
+   "island": "SI",
+   "trading_date": "2024-08-07",
+   "p": 883.0,
+   "s": -0.532,
+   "w": 5.3,
+   "t": 7.4
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-07",
+   "p": 878.0,
+   "s": -0.532,
+   "w": 5.3,
+   "t": 9.1
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-06",
+   "p": 861.0,
+   "s": -0.521,
+   "w": 6.1,
+   "t": 8.8
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-06",
+   "p": 854.0,
+   "s": -0.521,
+   "w": 6.1,
+   "t": 6.8
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-04",
+   "p": 837.0,
+   "s": -0.501,
+   "w": 3.8,
+   "t": 3.5
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-08",
+   "p": 836.0,
+   "s": -0.538,
+   "w": 6.9,
+   "t": 8.5
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-05",
+   "p": 823.0,
+   "s": -0.51,
+   "w": 6.8,
+   "t": 6.1
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-08",
+   "p": 811.0,
+   "s": -0.538,
+   "w": 6.9,
+   "t": 10.1
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-10",
+   "p": 811.0,
+   "s": -0.546,
+   "w": 5.9,
+   "t": 5.2
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-09",
+   "p": 808.0,
+   "s": -0.542,
+   "w": 4.3,
+   "t": 6.3
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-05",
+   "p": 801.0,
+   "s": -0.51,
+   "w": 6.8,
+   "t": 8.5
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-03",
+   "p": 782.0,
+   "s": -0.494,
+   "w": 4.2,
+   "t": 2.8
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-09",
+   "p": 778.0,
+   "s": -0.542,
+   "w": 4.3,
+   "t": 9.7
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-04",
+   "p": 772.0,
+   "s": -0.501,
+   "w": 3.8,
+   "t": 9.1
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-10",
+   "p": 747.0,
+   "s": -0.546,
+   "w": 5.9,
+   "t": 10.2
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-03",
+   "p": 727.0,
+   "s": -0.494,
+   "w": 4.2,
+   "t": 9.3
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-05-08",
+   "p": 692.0,
+   "s": -0.055,
+   "w": 3.8,
+   "t": 9.5
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-02",
+   "p": 660.0,
+   "s": -0.488,
+   "w": 5.3,
+   "t": 4.8
+  },
+  {
+   "island": "SI",
+   "trading_date": "2024-08-11",
+   "p": 618.0,
+   "s": -0.547,
+   "w": 9.0,
+   "t": 8.3
+  },
+  {
+   "island": "NI",
+   "trading_date": "2024-08-02",
+   "p": 609.0,
+   "s": -0.488,
+   "w": 5.3,
+   "t": 9.7
+  }
+ ],
+ "node_spread": [
+  {
+   "y": 2020,
+   "spread": 104.2,
+   "mean": 105.2
+  },
+  {
+   "y": 2021,
+   "spread": 210.6,
+   "mean": 168.3
+  },
+  {
+   "y": 2022,
+   "spread": 174.8,
+   "mean": 116.0
+  },
+  {
+   "y": 2023,
+   "spread": 81.1,
+   "mean": 121.0
+  },
+  {
+   "y": 2024,
+   "spread": 355.6,
+   "mean": 196.5
+  },
+  {
+   "y": 2025,
+   "spread": 250.5,
+   "mean": 163.8
+  },
+  {
+   "y": 2026,
+   "spread": 92.7,
+   "mean": 57.4
+  }
+ ],
+ "heat_peak": [
+  {
+   "island": "NI",
+   "month": 5,
+   "hour_nz": 18,
+   "avg_price_nzd_mwh": 267.0988479262671
+  },
+  {
+   "island": "NI",
+   "month": 5,
+   "hour_nz": 17,
+   "avg_price_nzd_mwh": 263.1905529953914
+  },
+  {
+   "island": "NI",
+   "month": 5,
+   "hour_nz": 7,
+   "avg_price_nzd_mwh": 245.0332718894008
+  },
+  {
+   "island": "NI",
+   "month": 4,
+   "hour_nz": 18,
+   "avg_price_nzd_mwh": 242.89307142857155
+  },
+  {
+   "island": "NI",
+   "month": 5,
+   "hour_nz": 8,
+   "avg_price_nzd_mwh": 236.43198156682033
+  },
+  {
+   "island": "SI",
+   "month": 5,
+   "hour_nz": 18,
+   "avg_price_nzd_mwh": 232.40110599078375
+  },
+  {
+   "island": "SI",
+   "month": 5,
+   "hour_nz": 17,
+   "avg_price_nzd_mwh": 228.80271889400916
+  },
+  {
+   "island": "NI",
+   "month": 3,
+   "hour_nz": 8,
+   "avg_price_nzd_mwh": 227.56596774193548
+  },
+  {
+   "island": "NI",
+   "month": 6,
+   "hour_nz": 17,
+   "avg_price_nzd_mwh": 227.37107142857178
+  },
+  {
+   "island": "NI",
+   "month": 8,
+   "hour_nz": 18,
+   "avg_price_nzd_mwh": 223.520069124424
+  }
+ ],
+ "hour_shape": [
+  {
+   "island": "NI",
+   "hour_nz": 0,
+   "p": 115.1
+  },
+  {
+   "island": "NI",
+   "hour_nz": 1,
+   "p": 108.0
+  },
+  {
+   "island": "NI",
+   "hour_nz": 2,
+   "p": 100.5
+  },
+  {
+   "island": "NI",
+   "hour_nz": 3,
+   "p": 93.4
+  },
+  {
+   "island": "NI",
+   "hour_nz": 4,
+   "p": 95.7
+  },
+  {
+   "island": "NI",
+   "hour_nz": 5,
+   "p": 111.2
+  },
+  {
+   "island": "NI",
+   "hour_nz": 6,
+   "p": 127.7
+  },
+  {
+   "island": "NI",
+   "hour_nz": 7,
+   "p": 159.7
+  },
+  {
+   "island": "NI",
+   "hour_nz": 8,
+   "p": 167.1
+  },
+  {
+   "island": "NI",
+   "hour_nz": 9,
+   "p": 150.2
+  },
+  {
+   "island": "NI",
+   "hour_nz": 10,
+   "p": 145.8
+  },
+  {
+   "island": "NI",
+   "hour_nz": 11,
+   "p": 145.7
+  },
+  {
+   "island": "NI",
+   "hour_nz": 12,
+   "p": 145.2
+  },
+  {
+   "island": "NI",
+   "hour_nz": 13,
+   "p": 139.0
+  },
+  {
+   "island": "NI",
+   "hour_nz": 14,
+   "p": 133.2
+  },
+  {
+   "island": "NI",
+   "hour_nz": 15,
+   "p": 143.8
+  },
+  {
+   "island": "NI",
+   "hour_nz": 16,
+   "p": 155.2
+  },
+  {
+   "island": "NI",
+   "hour_nz": 17,
+   "p": 173.3
+  },
+  {
+   "island": "NI",
+   "hour_nz": 18,
+   "p": 181.0
+  },
+  {
+   "island": "NI",
+   "hour_nz": 19,
+   "p": 160.3
+  },
+  {
+   "island": "NI",
+   "hour_nz": 20,
+   "p": 154.9
+  },
+  {
+   "island": "NI",
+   "hour_nz": 21,
+   "p": 158.5
+  },
+  {
+   "island": "NI",
+   "hour_nz": 22,
+   "p": 129.5
+  },
+  {
+   "island": "NI",
+   "hour_nz": 23,
+   "p": 121.6
+  },
+  {
+   "island": "SI",
+   "hour_nz": 0,
+   "p": 115.9
+  },
+  {
+   "island": "SI",
+   "hour_nz": 1,
+   "p": 111.0
+  },
+  {
+   "island": "SI",
+   "hour_nz": 2,
+   "p": 103.9
+  },
+  {
+   "island": "SI",
+   "hour_nz": 3,
+   "p": 97.1
+  },
+  {
+   "island": "SI",
+   "hour_nz": 4,
+   "p": 98.5
+  },
+  {
+   "island": "SI",
+   "hour_nz": 5,
+   "p": 109.4
+  },
+  {
+   "island": "SI",
+   "hour_nz": 6,
+   "p": 120.0
+  },
+  {
+   "island": "SI",
+   "hour_nz": 7,
+   "p": 138.9
+  },
+  {
+   "island": "SI",
+   "hour_nz": 8,
+   "p": 142.4
+  },
+  {
+   "island": "SI",
+   "hour_nz": 9,
+   "p": 128.1
+  },
+  {
+   "island": "SI",
+   "hour_nz": 10,
+   "p": 124.5
+  },
+  {
+   "island": "SI",
+   "hour_nz": 11,
+   "p": 123.1
+  },
+  {
+   "island": "SI",
+   "hour_nz": 12,
+   "p": 122.0
+  },
+  {
+   "island": "SI",
+   "hour_nz": 13,
+   "p": 118.2
+  },
+  {
+   "island": "SI",
+   "hour_nz": 14,
+   "p": 113.9
+  },
+  {
+   "island": "SI",
+   "hour_nz": 15,
+   "p": 121.2
+  },
+  {
+   "island": "SI",
+   "hour_nz": 16,
+   "p": 130.3
+  },
+  {
+   "island": "SI",
+   "hour_nz": 17,
+   "p": 145.8
+  },
+  {
+   "island": "SI",
+   "hour_nz": 18,
+   "p": 153.6
+  },
+  {
+   "island": "SI",
+   "hour_nz": 19,
+   "p": 139.2
+  },
+  {
+   "island": "SI",
+   "hour_nz": 20,
+   "p": 136.2
+  },
+  {
+   "island": "SI",
+   "hour_nz": 21,
+   "p": 141.7
+  },
+  {
+   "island": "SI",
+   "hour_nz": 22,
+   "p": 123.7
+  },
+  {
+   "island": "SI",
+   "hour_nz": 23,
+   "p": 120.2
+  }
+ ],
+ "revisions": [
+  {
+   "trading_date": "2026-12-05",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-12-04",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-12-03",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-12-02",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-12-01",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-11-30",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-11-29",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-11-28",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-11-27",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  },
+  {
+   "trading_date": "2026-11-26",
+   "prices_tracked": 11808,
+   "prices_revised": 0,
+   "interim_to_final": 0,
+   "mean_abs_change_nzd_mwh": null,
+   "max_abs_change_nzd_mwh": 0.0
+  }
+ ],
+ "tests": [
+  {
+   "table_name": "accepted_values_fct_market_half_hourly_island__NI__SI"
+  },
+  {
+   "table_name": "accepted_values_fct_spot_prices_price_status__F__I"
+  },
+  {
+   "table_name": "accepted_values_stg_emi__gener_defc07c910c47d6b8b3f0bf53ffe71af"
+  },
+  {
+   "table_name": "accepted_values_stg_emi__grid_export_connection_type__GN__GD"
+  },
+  {
+   "table_name": "accepted_values_stg_emi__nodes_island__NI__SI"
+  },
+  {
+   "table_name": "accepted_values_weather_points_role__load__wind__hydro"
+  },
+  {
+   "table_name": "assert_forecast_beats_naive_baseline"
+  },
+  {
+   "table_name": "assert_national_demand_is_plausible"
+  },
+  {
+   "table_name": "assert_reference_nodes_have_a_full_day_of_periods"
+  },
+  {
+   "table_name": "assert_snapshot_has_one_current_row_per_price"
+  },
+  {
+   "table_name": "not_null_fct_market_half_hourly_island"
+  },
+  {
+   "table_name": "not_null_fuel_codes_fuel_code"
+  },
+  {
+   "table_name": "not_null_hydro_lakes_lake_code"
+  },
+  {
+   "table_name": "not_null_int_hydro__daily_storage_storage_date"
+  },
+  {
+   "table_name": "not_null_int_nodes_poc"
+  },
+  {
+   "table_name": "not_null_int_weather__hourly_features_valid_at"
+  },
+  {
+   "table_name": "not_null_mart_price_revisions_trading_date"
+  },
+  {
+   "table_name": "not_null_ml_price_forecast_pred_model"
+  },
+  {
+   "table_name": "not_null_nz_public_holidays_holiday_date"
+  },
+  {
+   "table_name": "not_null_reference_nodes_poc"
+  },
+  {
+   "table_name": "not_null_stg_emi__final_prices_period_start_utc"
+  },
+  {
+   "table_name": "not_null_stg_emi__final_prices_poc"
+  },
+  {
+   "table_name": "not_null_stg_emi__final_prices_price_nzd_mwh"
+  },
+  {
+   "table_name": "not_null_stg_emi__nodes_poc"
+  },
+  {
+   "table_name": "not_null_weather_points_point_id"
+  },
+  {
+   "table_name": "relationships_stg_emi__generat_4f793e7b38155f517a0acc74dd5322d4"
+  },
+  {
+   "table_name": "relationships_stg_openmeteo__w_1d8b75f16978069eaad8468e7170d378"
+  },
+  {
+   "table_name": "source_accepted_values_raw_emi_final_prices_price_status__F__I"
+  },
+  {
+   "table_name": "source_accepted_values_raw_ope_bffa79f53a7e4ed7501d7294ad035d43"
+  },
+  {
+   "table_name": "unique_combination_of_columns_mart_dry_years_island__week_start"
+  },
+  {
+   "table_name": "unique_combination_of_columns_ml_price_drivers_island__driver"
+  },
+  {
+   "table_name": "unique_combination_of_columns__057d1486b19985760c832d51e7e9b444"
+  },
+  {
+   "table_name": "unique_combination_of_columns__181374c978e5f279c4cea05f7f34199f"
+  },
+  {
+   "table_name": "unique_combination_of_columns__2745d8f60ef622b210e07154b95aa310"
+  },
+  {
+   "table_name": "unique_combination_of_columns__34d469da920732943a3153bcdfbde79f"
+  },
+  {
+   "table_name": "unique_combination_of_columns__3bd5a52299bc078eb60f5ee5d2f77d74"
+  },
+  {
+   "table_name": "unique_combination_of_columns__4d42373e08f76d7bfacd1066d2da9422"
+  },
+  {
+   "table_name": "unique_combination_of_columns__5c45807408f40791b5f0e598eda372c0"
+  },
+  {
+   "table_name": "unique_combination_of_columns__5ec0f11f2f6af000d32aab416b6af9e3"
+  },
+  {
+   "table_name": "unique_combination_of_columns__7c1f767ef71ffd9e8f2132e9d2864f40"
+  },
+  {
+   "table_name": "unique_combination_of_columns__b9ff8684d40f274bc6e177eb6de1167f"
+  },
+  {
+   "table_name": "unique_combination_of_columns__c7dded747aaa7db047d48e663eb389ec"
+  },
+  {
+   "table_name": "unique_combination_of_columns__c8769e9c85cd1fa0e30cf4daca7bfb34"
+  },
+  {
+   "table_name": "unique_combination_of_columns__ef80e740552d64d4f584b551807c6a94"
+  },
+  {
+   "table_name": "unique_fuel_codes_fuel_code"
+  },
+  {
+   "table_name": "unique_hydro_lakes_lake_code"
+  },
+  {
+   "table_name": "unique_int_hydro__daily_storage_storage_date"
+  },
+  {
+   "table_name": "unique_int_nodes_poc"
+  },
+  {
+   "table_name": "unique_int_weather__hourly_features_valid_at"
+  },
+  {
+   "table_name": "unique_mart_price_revisions_trading_date"
+  },
+  {
+   "table_name": "unique_nz_public_holidays_holiday_date"
+  },
+  {
+   "table_name": "unique_reference_nodes_poc"
+  },
+  {
+   "table_name": "unique_stg_emi__nodes_poc"
+  },
+  {
+   "table_name": "unique_weather_points_point_id"
+  },
+  {
+   "table_name": "within_range_int_hydro__daily_storage_storage_gwh__6000__0"
+  },
+  {
+   "table_name": "within_range_mart_daily_market_hydro_share__1_0001__0"
+  },
+  {
+   "table_name": "within_range_ml_price_forecast_pred_model__20000__0"
+  },
+  {
+   "table_name": "within_range_stg_emi__final_prices_price_nzd_mwh__30000___1000"
+  },
+  {
+   "table_name": "within_range_stg_emi__final_prices_trading_period__50__1"
+  },
+  {
+   "table_name": "within_range_stg_emi__nodes_latitude___34___47_5"
+  },
+  {
+   "table_name": "within_range_stg_emi__nodes_longitude__179__166"
+  },
+  {
+   "table_name": "within_range_stg_openmeteo__weather_temperature_c__45___30"
+  },
+  {
+   "table_name": "within_range_stg_openmeteo__weather_wind_speed_100m_ms__80__0"
+  }
+ ]
+}
