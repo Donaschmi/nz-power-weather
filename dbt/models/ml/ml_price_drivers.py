@@ -8,6 +8,11 @@ prices and weather are autocorrelated and plain OLS errors would be too small.
 
 This describes association in the sample, not causation: storage, for
 example, is itself the result of past rain and past generation decisions.
+
+Demand is left out on purpose. Cold weather raises prices mostly by raising
+demand, so holding demand fixed would hide that path and leave temperature
+and the weekend dummy with misleading signs. Demand also responds to price
+(large industrial users cut back when prices are high).
 """
 
 from __future__ import annotations
@@ -20,7 +25,6 @@ DRIVERS = {
     "catchment_precip_28d_mm": "Rain over hydro catchments, past 4 weeks",
     "wind_100m_ms": "Wind at the wind farms",
     "load_temperature_c": "Temperature at the load centres",
-    "demand_gwh": "Grid demand",
     "is_weekend": "Weekend",
     "is_public_holiday": "Public holiday",
 }
