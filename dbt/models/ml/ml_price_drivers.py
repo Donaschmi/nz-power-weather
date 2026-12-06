@@ -39,6 +39,24 @@ def newey_west(x: np.ndarray, resid: np.ndarray, lags: int) -> np.ndarray:
     return bread @ s @ bread * n / (n - x.shape[1])
 
 
+OUTPUT_DTYPES = {
+    "island": "string",
+    "driver": "string",
+    "description": "string",
+    "coef": "float64",
+    "std_err": "float64",
+    "t_stat": "float64",
+    "pct_effect": "float64",
+    "pct_effect_low": "float64",
+    "pct_effect_high": "float64",
+    "unit": "string",
+    "n_days": "int64",
+    "r_squared": "float64",
+    "first_date": "datetime64[ns]",
+    "last_date": "datetime64[ns]",
+}
+
+
 def drivers_for(df: pd.DataFrame) -> pd.DataFrame:
     cols = list(DRIVERS)
     d = df.dropna(subset=cols + ["avg_price_nzd_mwh"]).sort_values("trading_date")
@@ -91,5 +109,6 @@ def model(dbt, session):
             res.insert(0, "island", island)
             frames.append(res)
     if not frames:
-        return pd.DataFrame({"island": pd.Series(dtype="str"), "driver": pd.Series(dtype="str")})
+        # Under 60 complete days: keep the full schema so the site and dashboard still read it.
+        return pd.DataFrame({c: pd.Series(dtype=t) for c, t in OUTPUT_DTYPES.items()})
     return pd.concat(frames, ignore_index=True)

@@ -96,7 +96,7 @@ def model(dbt, session):
     frames = [walk_forward(g) for _, g in features.groupby("island")]
     frames = [f for f in frames if not f.empty]
     dtypes = {
-        "island": "object",
+        "island": "string",
         "target_date": "datetime64[ns]",
         "actual_price_nzd_mwh": "float64",
         "pred_model": "float64",
