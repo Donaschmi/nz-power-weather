@@ -1,0 +1,61 @@
+name: findings run (temporary, not for merging)
+on:
+  push:
+    branches: [probe/findings]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      NZPOWER_DUCKDB_PATH: ${{ github.workspace }}/data/warehouse.duckdb
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: python -m nzpower backfill --start 2020-01
+      - name: dbt build
+        working-directory: dbt
+        run: dbt build --profiles-dir . || true
+      - run: python -m nzpower export-site findings/site-data
+      - name: summary queries
+        run: |
+          python - <<'PY'
+          import duckdb, json
+          con = duckdb.connect("data/warehouse.duckdb", read_only=True)
+          out = {}
+          qs = {
+            "counts": "select (select count(*) from marts.fct_spot_prices) prices, (select count(distinct poc) from marts.fct_spot_prices) nodes, (select min(trading_date) from marts.fct_spot_prices) first, (select max(trading_date) from marts.fct_spot_prices) last",
+            "yearly": "select island, year, round(avg(avg_price_nzd_mwh),1) price, sum(spike_periods) spikes, round(avg(storage_anomaly_pct),3) storage, round(avg(hydro_share),3) hydro, round(avg(thermal_share),3) thermal, round(avg(wind_share),3) wind from marts.mart_daily_market group by all order by 1,2",
+            "monthly_si": "select year, month, round(avg(avg_price_nzd_mwh),1) price, round(avg(storage_anomaly_pct),3) storage from marts.mart_daily_market where island='SI' group by all order by 1,2",
+            "corr": "select island, round(corr(ln(avg_price_nzd_mwh), storage_anomaly_pct),3) storage, round(corr(ln(avg_price_nzd_mwh), wind_100m_ms),3) wind, round(corr(ln(avg_price_nzd_mwh), load_temperature_c),3) temp, round(corr(ln(avg_price_nzd_mwh), catchment_precip_28d_mm),3) rain28, round(corr(ln(avg_price_nzd_mwh), demand_gwh),3) demand from marts.mart_daily_market where avg_price_nzd_mwh > 0 group by 1",
+            "storage_quintile": "select island, ntile5, count(*) days, round(avg(avg_price_nzd_mwh),1) price, round(median(avg_price_nzd_mwh),1) med from (select *, ntile(5) over (partition by island order by storage_anomaly_pct) ntile5 from marts.mart_daily_market where storage_anomaly_pct is not null) group by all order by 1,2",
+            "wind_quintile": "select island, season, ntile5, round(avg(avg_price_nzd_mwh),1) price from (select *, ntile(5) over (partition by island, season order by wind_100m_ms) ntile5 from marts.mart_daily_market where wind_100m_ms is not null) group by all order by 1,2,3",
+            "temp_quintile_winter": "select island, ntile5, round(avg(avg_price_nzd_mwh),1) price, round(avg(load_temperature_c),1) t from (select *, ntile(5) over (partition by island order by load_temperature_c) ntile5 from marts.mart_daily_market where season='winter') group by all order by 1,2",
+            "regimes": "select * from marts.mart_regime_summary order by island, sort_key",
+            "scores": "select * from marts.mart_forecast_scores order by island, period, method",
+            "drivers": "select * from marts.ml_price_drivers order by island, driver",
+            "top_days": "select island, trading_date, round(avg_price_nzd_mwh) p, round(storage_anomaly_pct,3) s, round(wind_100m_ms,1) w, round(load_temperature_c,1) t from marts.mart_daily_market order by avg_price_nzd_mwh desc limit 20",
+            "node_spread": "select year(month) y, round(quantile_cont(avg_price_nzd_mwh,0.9) - quantile_cont(avg_price_nzd_mwh,0.1),1) spread, round(avg(avg_price_nzd_mwh),1) mean from marts.mart_node_prices_monthly group by 1 order by 1",
+            "heat_peak": "select island, month, hour_nz, avg_price_nzd_mwh from marts.mart_seasonal_heatmap order by avg_price_nzd_mwh desc limit 10",
+            "hour_shape": "select island, hour_nz, round(avg(avg_price_nzd_mwh),1) p from marts.mart_seasonal_heatmap group by all order by 1,2",
+            "revisions": "select * from marts.mart_price_revisions order by trading_date desc limit 10",
+            "tests": "select table_name from information_schema.tables where table_schema = 'test_failures'",
+          }
+          for k, q in qs.items():
+              try:
+                  cur = con.execute(q); cols = [d[0] for d in cur.description]
+                  out[k] = [dict(zip(cols, [str(v) if not isinstance(v,(int,float,type(None))) else v for v in r])) for r in cur.fetchall()]
+              except Exception as e:
+                  out[k] = str(e)
+          json.dump(out, open("findings/summary.json", "w"), indent=1)
+          PY
+      - name: dbt build log
+        working-directory: dbt
+        run: dbt build --profiles-dir . > ../findings/dbt_build.log 2>&1 || true
+      - run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -f findings && git commit -m "findings output" && git push
