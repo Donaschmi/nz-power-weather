@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NZ power prices vs weather</title>
+  <meta name="description" content="How wind, rain, temperature and demand move New Zealand wholesale electricity prices, by island and season.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M18 2 6 18h8l-2 12 12-16h-8z' fill='%231d6b52'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Wholesale electricity · Aotearoa New Zealand</p>
+      <h1>NZ power prices vs weather</h1>
+      <p class="lede">
+        New Zealand makes most of its electricity from water, wind and geothermal heat.
+        This site follows half-hourly wholesale prices at every grid node since 2020 and
+        asks how the weather moves them: calm days, cold snaps, and dry spells that drain the hydro lakes.
+      </p>
+      <div class="tiles" id="tiles" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <header>
+        <h2>Price vs weather explorer</h2>
+        <p class="sub" id="explorer-sub">Each dot is one day: the island's average spot price against a weather or market driver.</p>
+      </header>
+      <div class="row-controls">
+        <div class="segmented" role="radiogroup" aria-label="Island" id="explorer-island"></div>
+        <label>Driver <select id="explorer-driver"></select></label>
+        <label>Season <select id="explorer-season">
+          <option value="all">All year</option><option value="summer">Summer (Dec–Feb)</option>
+          <option value="autumn">Autumn (Mar–May)</option><option value="winter">Winter (Jun–Aug)</option>
+          <option value="spring">Spring (Sep–Nov)</option>
+        </select></label>
+      </div>
+      <div class="chart" id="explorer" role="img" aria-label="Scatter plot of daily price against the chosen driver"></div>
+      <p class="note" id="explorer-note">Price axis is logarithmic. The dark line is the median price in each tenth of the driver's range.</p>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>Do calm, cold, dry weeks cause price spikes?</h2>
+        <p class="sub">Weeks are compared with the same calendar month in other years: <em>calm</em> means less wind than usual at the wind farms, <em>cold</em> colder than usual in the cities, <em>dry</em> less rain than usual over the hydro catchments in the past four weeks.</p>
+      </header>
+      <div class="legend" id="regime-legend"></div>
+      <div class="chart" id="regime-chart" role="img" aria-label="Bar chart of weekly price relative to the monthly norm, by number of weather stress factors"></div>
+      <div class="table-wrap"><table id="regime-table"></table></div>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>The dry year</h2>
+        <p class="sub" id="dry-sub">National hydro storage against the South Island price, week by week.</p>
+      </header>
+      <div class="story" id="dry-story"></div>
+      <h3>Hydro storage, compared with normal for the time of year</h3>
+      <div class="chart" id="dry-storage" role="img" aria-label="Line chart of hydro storage anomaly"></div>
+      <h3>Weekly average price at Benmore (South Island)</h3>
+      <div class="chart" id="dry-price" role="img" aria-label="Line chart of weekly South Island price"></div>
+      <p class="note" id="dry-note"></p>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>Regional prices</h2>
+        <p class="sub">Average price at each grid node, relative to the national average for the year. The gap between nodes is the cost of moving power: losses, and congestion on the HVDC link and the North Island grid.</p>
+      </header>
+      <div class="row-controls">
+        <label>Year <select id="map-year"></select></label>
+      </div>
+      <div class="map-layout">
+        <div class="chart map" id="map" role="img" aria-label="Map of New Zealand grid nodes coloured by price"></div>
+        <div class="map-side">
+          <div class="scale" id="map-scale"></div>
+          <ol class="ranking" id="map-ranking"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>Seasonal heatmap</h2>
+        <p class="sub">Average benchmark price by month and hour of the day (NZ time). Evening peaks in winter are when demand is highest and solar is gone.</p>
+      </header>
+      <div class="segmented" role="radiogroup" aria-label="Island" id="heat-island"></div>
+      <div class="chart" id="heatmap" role="img" aria-label="Heatmap of price by month and hour"></div>
+      <div class="scale" id="heat-scale" style="max-width:320px"></div>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>Tomorrow's price</h2>
+        <p class="sub">A next-day forecast of the daily average price, from yesterday's prices and the weather forecast, scored against two forecasts that need no model.</p>
+      </header>
+      <div class="segmented" role="radiogroup" aria-label="Island" id="fc-island"></div>
+      <div class="kpis" id="fc-kpis"></div>
+      <div class="legend" id="fc-legend"></div>
+      <div class="chart" id="fc-chart" role="img" aria-label="Line chart of actual and forecast daily price"></div>
+      <div class="table-wrap"><table id="fc-table"></table></div>
+      <p class="note">Naive: tomorrow = today. Seasonal naive: tomorrow = the same weekday last week. Skill = 1 − MAE(forecast) / MAE(naive); above zero beats the naive forecast. Past days are scored walk-forward: each month is predicted by a model trained only on earlier days.</p>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>What moves the price?</h2>
+        <p class="sub" id="drivers-sub">Change in the daily price for a one standard deviation change in each driver, holding the others and the month fixed. Bars show 95% intervals.</p>
+      </header>
+      <div class="segmented" role="radiogroup" aria-label="Island" id="drv-island"></div>
+      <div class="chart" id="drivers" role="img" aria-label="Dot and whisker chart of price drivers"></div>
+    </section>
+
+    <section class="card">
+      <header>
+        <h2>Interim to final</h2>
+        <p class="sub">Prices are published as interim and become final within a few business days. This pipeline keeps every version (a type 2 slowly changing dimension) and counts the changes.</p>
+      </header>
+      <div class="table-wrap"><table id="revisions"></table></div>
+    </section>
+
+    <section class="card prose">
+      <h2>About this data</h2>
+      <ul>
+        <li><strong>Prices:</strong> final energy prices from the Electricity Authority's <a href="https://www.emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices">EMI datasets</a>, every grid node and half hour. Benchmarks are Otahuhu (OTA2201, Auckland) for the North Island and Benmore (BEN2201, Waitaki) for the South Island.</li>
+        <li><strong>Generation and demand:</strong> EMI Generation_MD and Grid_export, published about five weeks after each month ends.</li>
+        <li><strong>Hydro storage:</strong> EMI Hydrological Modelling Dataset, released once a year; converted from cubic metres to GWh with approximate specific yields.</li>
+        <li><strong>Weather:</strong> <a href="https://open-meteo.com">Open-Meteo</a> (ERA5 reanalysis and the live forecast) at the main cities, wind farm clusters and hydro catchments.</li>
+        <li><strong>Caveats:</strong> past forecasts use reanalysis weather rather than what was forecast at the time. The driver analysis describes association, not cause. Pricing moved to real-time dispatch on 1 November 2022.</li>
+      </ul>
+      <p class="source" id="source"></p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">Built with Airflow, dbt and DuckDB. Source: <a href="https://github.com/Donaschmi/nz-power-weather">github.com/Donaschmi/nz-power-weather</a></footer>
+  <div class="tooltip" id="tooltip" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
