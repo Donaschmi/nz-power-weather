@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: fct_spot_prices
+    description: >
+      Every node, every half hour since 2020. Incremental: each run replaces
+      the trailing `lookback_days` of trading dates, which picks up interim
+      prices turning final.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [poc, period_start_utc]
+    columns:
+      - name: price_status
+        description: F = final, I = interim (the last day or two).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [F, I]
+
+  - name: fct_market_half_hourly
+    description: >
+      One row per island and half hour: benchmark price (Otahuhu for the
+      North Island, Benmore for the South), demand, generation mix and weather.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, period_start_utc]
+    columns:
+      - name: island
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [NI, SI]
+      - name: is_spike
+        description: Price at or above `spike_threshold_nzd_mwh`.
+
+  - name: mart_daily_market
+    description: One row per island and NZ trading day; the input to the regime analysis and the models.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, trading_date]
+    columns:
+      - name: catchment_precip_28d_mm
+        description: Rain over the hydro headwaters in the 28 days to this date, mm (sum over points).
+      - name: storage_anomaly_pct
+        description: National hydro storage relative to the mean for this day of the year (0.1 = 10% above). NULL after the latest storage release.
+      - name: hydro_share
+        data_tests:
+          - within_range:
+              arguments: {min_value: 0, max_value: 1.0001}
+
+  - name: mart_weekly_regimes
+    description: >
+      Weekly weather anomalies (z-scores against the same calendar month)
+      with calm / cold / dry flags, and that week's prices.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, week_start]
+
+  - name: mart_regime_summary
+    description: Average price and spike frequency by number of stress factors and by regime.
+
+  - name: mart_seasonal_heatmap
+    description: Average benchmark price by island, month and NZ hour of day.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, month, hour_nz]
+
+  - name: mart_node_prices_monthly
+    description: Monthly average price per node with coordinates, for the regional map.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [poc, month]
+
+  - name: mart_dry_years
+    description: Weekly national hydro storage against price, per island.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, week_start]
+
+  - name: mart_price_revisions
+    description: Per trading date, how many prices changed between their first and latest version, and by how much.
+    columns:
+      - name: trading_date
+        data_tests: [unique, not_null]

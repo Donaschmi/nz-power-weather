@@ -1,0 +1,138 @@
+version: 2
+
+models:
+  - name: stg_emi__final_prices
+    description: Spot prices per node and half-hour, with the period start converted to UTC.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [poc, period_start_utc]
+    columns:
+      - name: poc
+        description: Grid node (point of connection), e.g. OTA2201 = Otahuhu 220 kV.
+        data_tests: [not_null]
+      - name: trading_period
+        description: Half hours counted from NZ local midnight, 1-46/48/50.
+        data_tests:
+          - within_range:
+              arguments: {min_value: 1, max_value: 50}
+      - name: period_start_utc
+        description: Start of the trading period, UTC.
+        data_tests: [not_null]
+      - name: price_nzd_mwh
+        description: Price in NZ dollars per MWh.
+        data_tests:
+          - not_null
+          - within_range:
+              arguments: {min_value: -1000, max_value: 30000}
+
+  - name: stg_emi__generation
+    description: Metered generation per unit and half-hour, with a normalised fuel group.
+    columns:
+      - name: fuel_group
+        description: hydro, wind, geothermal, solar, gas, coal, diesel, battery or other.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [hydro, wind, geothermal, solar, gas, coal, diesel, battery, other]
+      - name: fuel_code
+        description: Fuel as EMI spells it. Both "Hydro" and "HYD" occur; the fuel_codes seed maps them.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fuel_codes')
+                field: fuel_code
+              config:
+                severity: warn  # a new spelling should be added to the seed, not break the build
+
+  - name: stg_emi__grid_export
+    description: Grid exits to networks and direct-connect customers, per point and half-hour.
+    columns:
+      - name: connection_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [GN, GD]
+
+  - name: stg_emi__nodes
+    description: Current reference data per grid node, with coordinates converted from NZTM.
+    columns:
+      - name: poc
+        data_tests: [unique, not_null]
+      - name: island
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [NI, SI]
+      - name: latitude
+        data_tests:
+          - within_range:
+              arguments: {min_value: -47.5, max_value: -34}
+      - name: longitude
+        data_tests:
+          - within_range:
+              arguments: {min_value: 166, max_value: 179}
+
+  - name: stg_emi__hydro_storage
+    description: Daily active storage per lake, in millions of cubic metres.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [lake_code, observed_date]
+
+  - name: stg_openmeteo__weather
+    description: Hourly weather per point; the ERA5 archive wins over the forecast.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [point_id, valid_at]
+    columns:
+      - name: point_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('weather_points')
+                field: point_id
+      - name: temperature_c
+        data_tests:
+          - within_range:
+              arguments: {min_value: -30, max_value: 45}
+      - name: wind_speed_100m_ms
+        data_tests:
+          - within_range:
+              arguments: {min_value: 0, max_value: 80}
+
+unit_tests:
+  - name: trading_periods_follow_elapsed_time_across_daylight_saving
+    description: >
+      TP1 starts at local midnight. On 5 April 2026 NZ leaves daylight saving
+      (NZDT +13 to NZST +12), so the day has 50 periods and TP50 starts at
+      23:30 NZST = 11:30 UTC. On 27 September 2026 it re-enters daylight
+      saving, so the day has 46 periods and TP46 starts at 23:30 NZDT.
+    model: stg_emi__final_prices
+    given:
+      - input: source('raw', 'emi_final_prices')
+        rows:
+          - {trading_date: 2026-04-05, trading_period: 1, poc: OTA2201, price_nzd_mwh: 100, price_status: F}
+          - {trading_date: 2026-04-05, trading_period: 50, poc: OTA2201, price_nzd_mwh: 100, price_status: F}
+          - {trading_date: 2026-09-27, trading_period: 46, poc: OTA2201, price_nzd_mwh: 100, price_status: F}
+          - {trading_date: 2026-07-01, trading_period: 1, poc: OTA2201, price_nzd_mwh: 100, price_status: F}
+    expect:
+      rows:
+        - {trading_date: 2026-04-05, trading_period: 1, period_start_utc: "2026-04-04 11:00:00"}
+        - {trading_date: 2026-04-05, trading_period: 50, period_start_utc: "2026-04-05 11:30:00"}
+        - {trading_date: 2026-09-27, trading_period: 46, period_start_utc: "2026-09-27 10:30:00"}
+        - {trading_date: 2026-07-01, trading_period: 1, period_start_utc: "2026-06-30 12:00:00"}
+
+  - name: archive_weather_wins_over_forecast
+    model: stg_openmeteo__weather
+    given:
+      - input: source('raw', 'openmeteo_weather')
+        rows:
+          - {point_id: akl, valid_at: "2026-11-01 00:00:00", source: forecast, temperature_2m: 15}
+          - {point_id: akl, valid_at: "2026-11-01 00:00:00", source: archive, temperature_2m: 14}
+          - {point_id: akl, valid_at: "2026-11-02 00:00:00", source: forecast, temperature_2m: 16}
+    expect:
+      rows:
+        - {valid_at: "2026-11-01 00:00:00", source: archive, temperature_c: 14}
+        - {valid_at: "2026-11-02 00:00:00", source: forecast, temperature_c: 16}

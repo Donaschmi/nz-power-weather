@@ -1,0 +1,15 @@
+fuel_code,fuel_group,is_renewable
+Hydro,hydro,true
+HYD,hydro,true
+Wind,wind,true
+WIN,wind,true
+Geo,geothermal,true
+GEO,geothermal,true
+Solar,solar,true
+SOL,solar,true
+Wood,other,true
+Gas,gas,false
+Coal,coal,false
+Diesel,diesel,false
+Coal/Gas,coal,false
+ELE,battery,false

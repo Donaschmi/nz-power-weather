@@ -1,0 +1,9 @@
+lake_code,lake_name,catchment,island,cumulative_head_m,gwh_per_mm3,is_storage_lake
+TKA,Tekapo,Waitaki,SI,490,1.20,true
+PKI,Pukaki,Waitaki,SI,303,0.74,true
+OHA,Ohau,Waitaki,SI,303,0.74,true
+HWE,Hawea,Clutha,SI,102,0.25,true
+MAN,Manapouri,Manapouri,SI,178,0.44,true
+TAU,Te Anau,Manapouri,SI,178,0.44,true
+TPO,Taupo,Waikato,NI,279,0.68,true
+WKA,Waikaremoana,Waikaremoana,NI,440,1.08,true

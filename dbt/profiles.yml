@@ -1,0 +1,14 @@
+# Kept in the repo on purpose: the only setting is the warehouse path, which
+# comes from an environment variable, so there is nothing secret here and
+# every environment (laptop, Airflow container, CI) uses the same file.
+#
+#   cd dbt && dbt build --profiles-dir .
+#
+# Airflow sets DBT_PROFILES_DIR instead of passing the flag.
+nz_power_weather:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('NZPOWER_DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4
