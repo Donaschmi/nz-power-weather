@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_nodes
+    description: Every priced node with name, island, region and coordinates (seed first, then the supply points table).
+    columns:
+      - name: poc
+        data_tests: [unique, not_null]
+
+  - name: int_demand__island_half_hourly
+    description: Grid demand (exits to networks and direct-connect customers) per island and half hour, average MW.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, period_start_utc]
+
+  - name: int_generation__island_half_hourly
+    description: Metered generation per island and half hour, one column per fuel group, average MW.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, period_start_utc]
+
+  - name: int_weather__hourly_features
+    description: Hourly weather condensed to load-centre temperature, wind-farm wind, catchment rain and sunshine.
+    columns:
+      - name: valid_at
+        data_tests: [unique, not_null]
+
+  - name: int_hydro__daily_storage
+    description: National storage in GWh per day and its anomaly against the same day of the year.
+    columns:
+      - name: storage_date
+        data_tests: [unique, not_null]
+      - name: storage_gwh
+        data_tests:
+          - within_range:
+              arguments: {min_value: 0, max_value: 6000}
+
+  - name: int_prices__recent_window
+    description: The last `snapshot_window_days` of prices, which feed the price snapshot.
