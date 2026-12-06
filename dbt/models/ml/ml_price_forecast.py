@@ -95,18 +95,20 @@ def model(dbt, session):
 
     frames = [walk_forward(g) for _, g in features.groupby("island")]
     frames = [f for f in frames if not f.empty]
-    columns = [
-        "island",
-        "target_date",
-        "actual_price_nzd_mwh",
-        "pred_model",
-        "pred_naive",
-        "pred_seasonal_naive",
-        "train_days",
-        "is_future",
-    ]
+    dtypes = {
+        "island": "object",
+        "target_date": "datetime64[ns]",
+        "actual_price_nzd_mwh": "float64",
+        "pred_model": "float64",
+        "pred_naive": "float64",
+        "pred_seasonal_naive": "float64",
+        "train_days": "int64",
+        "is_future": "bool",
+    }
+    columns = list(dtypes)
     if not frames:
-        return pd.DataFrame({c: pd.Series(dtype="float64") for c in columns})
+        # Too little history for a first test month: keep the schema so downstream models still build.
+        return pd.DataFrame({c: pd.Series(dtype=t) for c, t in dtypes.items()})
     out = pd.concat(frames, ignore_index=True)
     last_actual = out.loc[out["actual_price_nzd_mwh"].notna(), "target_date"].max()
     out["is_future"] = out["target_date"] > last_actual
