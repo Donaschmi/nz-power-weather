@@ -1,0 +1,78 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Source files as landed by the `nzpower` loaders (Airflow or
+      `python -m nzpower`): renamed and typed, otherwise untouched.
+    schema: raw
+    tables:
+      - name: emi_final_prices
+        description: >
+          Electricity Authority final (or still interim) energy prices for
+          every grid node and half-hour trading period.
+        # Freshness is measured on the data itself, not on when it was loaded:
+        # a loader that runs every day but only re-loads old files is stale.
+        loaded_at_field: "trading_date::timestamp"
+        config:
+          freshness:
+            warn_after: {count: 3, period: day}
+            error_after: {count: 7, period: day}
+        columns:
+          - name: price_status
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["F", "I"]
+
+      - name: emi_generation
+        description: Metered generation per plant and day (Generation_MD), kWh per trading period.
+        loaded_at_field: "trading_date::timestamp"
+        config:
+          freshness:  # monthly files, about five weeks after month end
+            warn_after: {count: 60, period: day}
+            error_after: {count: 90, period: day}
+
+      - name: emi_grid_export
+        description: >
+          Metered energy leaving the grid at each exit point (Grid_export),
+          kWh per trading period. Exits to distribution networks (GN) and
+          direct-connect customers (GD) are what this project calls demand.
+        loaded_at_field: "trading_date::timestamp"
+        config:
+          freshness:
+            warn_after: {count: 60, period: day}
+            error_after: {count: 90, period: day}
+
+      - name: emi_network_supply_points
+        description: Reference data for grid nodes, fully refreshed from the latest table.
+        loaded_at_field: _loaded_at
+        config:
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 21, period: day}
+
+      - name: emi_hydro_storage
+        description: >
+          Daily active storage per hydro lake from the Hydrological Modelling
+          Dataset. Re-released once a year, so it ends on 31 December of the
+          previous year.
+        loaded_at_field: "observed_date::timestamp"
+        config:
+          freshness:
+            warn_after: {count: 400, period: day}
+            error_after: {count: 550, period: day}
+
+      - name: openmeteo_weather
+        description: Hourly weather at 12 points, from the ERA5 archive and the live forecast.
+        loaded_at_field: _loaded_at
+        config:
+          freshness:
+            warn_after: {count: 2, period: day}
+            error_after: {count: 4, period: day}
+        columns:
+          - name: source
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ["archive", "forecast"]
