@@ -44,7 +44,7 @@ models:
             combination_of_columns: [island, trading_date]
     columns:
       - name: catchment_precip_28d_mm
-        description: Rain over the hydro headwaters in the 28 days to this date, mm (sum over points).
+        description: Rain over the hydro headwaters in the 28 days to this date, mm (average over the catchment points).
       - name: storage_anomaly_pct
         description: National hydro storage relative to the mean for this day of the year (0.1 = 10% above). NULL after the latest storage release.
       - name: hydro_share
