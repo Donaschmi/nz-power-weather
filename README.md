@@ -20,13 +20,16 @@ MWh; "normal" means the average for that island and calendar month.
 **Dry is what matters most.** Hydro storage below normal for the date is the
 strongest single signal. Daily prices correlate with the storage anomaly at
 −0.58 in the North Island and −0.62 in the South Island. In the drivers
-regression (month effects removed), one standard deviation less storage
-goes with prices about 42% higher in the North Island and 51% higher in the
-South, holding demand, wind, rain and temperature fixed.
+regression (month effects removed), one standard deviation more storage
+goes with prices about 43% lower in the North Island and 49% lower in the
+South, holding wind, rain and temperature fixed. Demand is left out of the
+regression because cold weather raises prices mostly through demand.
 
 **Calm, cold, dry weeks are the expensive ones, but cold alone is not.**
 Weeks are classed as calm (low wind at the wind farms), cold (low temperature
-at the load centres) and dry (low storage for the date).
+at the load centres) and dry (little rain over the hydro catchments in the
+past four weeks), each at least half a standard deviation below normal for
+the calendar month.
 
 | Week type | NI weeks | NI price vs normal | SI weeks | SI price vs normal |
 |---|---:|---:|---:|---:|
@@ -41,8 +44,8 @@ In calm, cold, dry weeks, 12% of North Island half hours were spikes above
 $300, against 4% in weeks with none of the three.
 
 **Wind and rain help at the margin.** One standard deviation more wind at
-100 m goes with prices 15–18% lower; four weeks of heavy catchment rain,
-about 18% lower.
+100 m goes with prices about 20% lower; one standard deviation more
+catchment rain over the past four weeks, about 19–21% lower.
 
 **August 2024 was the extreme.** The 20 highest-priced island days since
 2020 all fall in 2–11 August 2024 apart from one, at $600–880 average for
@@ -52,8 +55,8 @@ stretch, February to June 2021, ran at $240–280 a month in the South Island
 with storage 30–40% below normal.
 
 **Prices follow the evening peak.** The most expensive hour is 6 pm, highest
-in May (North Island $267 on average), as autumn demand rises before winter
-inflows arrive.
+in May (North Island $267 on average), as demand rises into winter while
+the lakes wait for the spring snowmelt.
 
 **A simple next-day forecast does not beat "same as yesterday".** A ridge
 regression on weather, storage and recent prices, retrained monthly and

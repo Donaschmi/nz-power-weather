@@ -183,7 +183,7 @@ function renderTiles() {
   for (const isl of ["NI", "SI"]) {
     const rows = daily.filter((r) => r.island === isl && r.price != null);
     const last = rows[rows.length - 1];
-    if (last) tiles.push([money(last.price), `${ISLANDS[isl].name} average, ${day.format(dateOf(last.trading_date))} ($/MWh)`]);
+    if (last) tiles.push([money(last.price), `${ISLANDS[isl].name} average, ${day.format(dateOf(last.trading_date))} ($/MWh${last.prices_final === false ? ", interim" : ""})`]);
   }
   for (const isl of ["NI", "SI"]) {
     const f = DATA.forecast.find((r) => r.island === isl && r.is_future);
@@ -276,8 +276,8 @@ function renderRegimes() {
   const single = DATA.regimes.filter((r) => !r.grouping.startsWith("stress"));
   const names = [...new Set(single.map((r) => r.grouping))].sort((a, b) => (single.find((r) => r.grouping === a).sort_key - single.find((r) => r.grouping === b).sort_key) || a.localeCompare(b));
   const cell = (isl, g, key, f2) => { const r = single.find((x) => x.island === isl && x.grouping === g); return r ? f2(r[key]) : "–"; };
-  $("#regime-table").innerHTML = `<thead><tr><th>Week type</th><th>Weeks (NI)</th><th>NI price vs norm</th><th>NI weeks with a spike</th><th>SI price vs norm</th><th>SI weeks with a spike</th></tr></thead><tbody>${names
-    .map((g) => `<tr><td>${g}</td><td>${cell("NI", g, "weeks", (v) => v)}</td><td>${cell("NI", g, "vs_norm", (v) => pct(v, 1))}</td><td>${cell("NI", g, "spike_weeks", (v) => `${Math.round(v * 100)}%`)}</td><td>${cell("SI", g, "vs_norm", (v) => pct(v, 1))}</td><td>${cell("SI", g, "spike_weeks", (v) => `${Math.round(v * 100)}%`)}</td></tr>`)
+  $("#regime-table").innerHTML = `<thead><tr><th>Week type</th><th>Weeks (NI)</th><th>NI price vs norm</th><th>NI weeks with a spike</th><th>Weeks (SI)</th><th>SI price vs norm</th><th>SI weeks with a spike</th></tr></thead><tbody>${names
+    .map((g) => `<tr><td>${g === "normal" ? "none of the three" : g}</td><td>${cell("NI", g, "weeks", (v) => v)}</td><td>${cell("NI", g, "vs_norm", (v) => pct(v, 1))}</td><td>${cell("NI", g, "spike_weeks", (v) => `${Math.round(v * 100)}%`)}</td><td>${cell("SI", g, "weeks", (v) => v)}</td><td>${cell("SI", g, "vs_norm", (v) => pct(v, 1))}</td><td>${cell("SI", g, "spike_weeks", (v) => `${Math.round(v * 100)}%`)}</td></tr>`)
     .join("")}</tbody>`;
 }
 
@@ -300,10 +300,10 @@ function renderDry() {
   if (worst) {
     const typical = rows.filter((r) => r.storage_anomaly != null && r.storage_anomaly > -0.05 && r.storage_anomaly < 0.05);
     const typicalPrice = typical.reduce((s, r) => s + r.price, 0) / (typical.length || 1);
-    $("#dry-story").innerHTML = `<p>Most of New Zealand's electricity comes from hydro lakes that refill with rain and snowmelt. When they run low, generators value their remaining water more and offer it at higher prices, and gas and coal stations set the price more often.</p>
-      <p>The driest stretch in this data ran from <strong>${day.format(dateOf(worst.from.week_start))}</strong> to <strong>${day.format(dateOf(worst.to.week_start))}</strong>, when national storage averaged <strong>${pct(worst.a)}</strong> against normal for the time of year. The South Island price averaged <strong>${money(worst.price)}/MWh</strong>, against <strong>${money(typicalPrice)}/MWh</strong> in weeks when storage was within 5% of normal.</p>`;
+    $("#dry-story").innerHTML = `<p>More than half of New Zealand's electricity comes from hydro stations, fed by lakes that refill with rain and snowmelt. When they run low, generators value their remaining water more and offer it at higher prices, and gas and coal stations set the price more often.</p>
+      <p>The driest stretch in this data ran from <strong>${day.format(dateOf(worst.from.week_start))}</strong> to <strong>${day.format(new Date(dateOf(worst.to.week_start).getTime() + 6 * 864e5))}</strong>, when national storage was on average <strong>${fmt(Math.abs(worst.a) * 100)}% ${worst.a < 0 ? "below" : "above"}</strong> normal for the time of year. The South Island price averaged <strong>${money(worst.price)}/MWh</strong>, against <strong>${money(typicalPrice)}/MWh</strong> in weeks when storage was within 5% of normal.</p>`;
   }
-  $("#dry-note").textContent = DATA.meta.storage_until ? `Storage data runs to ${day.format(dateOf(DATA.meta.storage_until))}, the end of the latest annual release of the Hydrological Modelling Dataset.` : "";
+  $("#dry-note").textContent = DATA.meta.storage_until ? `Normal is the average for the same day of the year${DATA.meta.storage_from ? ` since ${dateOf(DATA.meta.storage_from).getUTCFullYear()}` : ""}. Storage data runs to ${day.format(dateOf(DATA.meta.storage_until))}, the end of the latest annual release of the Hydrological Modelling Dataset.` : "";
 }
 
 // ---------------------------------------------------------------- map
@@ -345,11 +345,11 @@ function renderMap() {
     c.addEventListener("pointermove", (e) => showTip(e, `<div class="t-head">${r.node_name || r.poc} (${r.poc})</div>
       <div class="t-row"><span>${r.region || r.island}</span><span></span></div>
       <div class="t-row"><span>Average ${state.mapYear}</span><span>${money(r.price)}/MWh</span></div>
-      <div class="t-row"><span>vs national average</span><span>${pct(d, 1)}</span></div>`));
+      <div class="t-row"><span>vs all-node average</span><span>${pct(d, 1)}</span></div>`));
     c.addEventListener("pointerleave", hideTip);
     svg.appendChild(c);
   }
-  $("#map-scale").innerHTML = `<div>Price vs national average, ${state.mapYear} (${money(mean)}/MWh)</div>
+  $("#map-scale").innerHTML = `<div>Price vs the average of all nodes, ${state.mapYear} (${money(mean)}/MWh)</div>
     <div class="bar" style="background:linear-gradient(90deg, ${css("--div-cool")}, ${css("--div-mid")}, ${css("--div-warm")})"></div>
     <div class="ends"><span>${pct(-span)}</span><span>0</span><span>${pct(span)}</span></div>`;
   const byRegion = {};
@@ -446,7 +446,7 @@ function renderDrivers() {
     f.svg.appendChild(dot);
   });
   const r0 = rows[0];
-  $("#drivers-sub").textContent = `Change in the daily ${ISLANDS[state.drvIsland].node} price for a one standard deviation change in each driver, holding the others and the month fixed, ${day.format(dateOf(r0.first_date))} to ${day.format(dateOf(r0.last_date))} (${fmt(r0.n_days)} days, R² ${fmt(r0.r2, 2)}). Bars show 95% intervals (Newey-West).`;
+  $("#drivers-sub").textContent = `Change in the daily ${ISLANDS[state.drvIsland].node} price for a one standard deviation change in each driver, holding the others and the month fixed, ${day.format(dateOf(r0.first_date))} to ${day.format(dateOf(r0.last_date))} (${fmt(r0.n_days)} days, R² ${fmt(r0.r2, 2)}). Bars show 95% intervals (Newey-West). Demand is left out because cold weather works through it.`;
 }
 
 // ---------------------------------------------------------------- revisions
@@ -456,6 +456,9 @@ function renderRevisions() {
   $("#revisions").innerHTML = `<thead><tr><th>Trading date</th><th>Prices tracked</th><th>Revised</th><th>Interim → final</th><th>Mean change</th><th>Largest change</th></tr></thead><tbody>${rows
     .map((r) => `<tr><td>${day.format(dateOf(r.trading_date))}</td><td>${fmt(r.prices_tracked)}</td><td>${fmt(r.prices_revised)}</td><td>${fmt(r.interim_to_final)}</td><td>${r.mean_abs_change == null ? "–" : `$${fmt(r.mean_abs_change, 2)}`}</td><td>$${fmt(r.max_abs_change, 2)}</td></tr>`)
     .join("")}</tbody>`;
+  $("#revisions-note").textContent = rows.length && rows.every((r) => !r.prices_revised)
+    ? "No price in this window has changed yet. Days that were already final when tracking began have a single version; the latest interim days will show their changes once the final prices are published."
+    : "";
 }
 
 // ---------------------------------------------------------------- main
@@ -481,7 +484,7 @@ async function main() {
   drvSel.value = state.driver;
   drvSel.addEventListener("change", () => { state.driver = drvSel.value; renderExplorer(); });
   $("#explorer-season").addEventListener("change", (e) => { state.season = e.target.value; renderExplorer(); });
-  $("#source").textContent = `Data from ${day.format(dateOf(DATA.meta.first_date))} to ${day.format(dateOf(DATA.meta.last_date))}. Updated ${new Date(DATA.meta.generated_at + "Z").toLocaleString("en-NZ", { timeZone: "Pacific/Auckland" })} NZ time.`;
+  $("#source").textContent = `Data from ${day.format(dateOf(DATA.meta.first_date))} to ${day.format(dateOf(DATA.meta.last_date))}. Updated ${new Date(DATA.meta.generated_at).toLocaleString("en-NZ", { timeZone: "Pacific/Auckland" })} NZ time.`;
   renderAll();
   let t;
   window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(renderAll, 150); });

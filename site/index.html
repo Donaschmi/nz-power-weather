@@ -43,8 +43,8 @@
 
     <section class="card">
       <header>
-        <h2>Do calm, cold, dry weeks cause price spikes?</h2>
-        <p class="sub">Weeks are compared with the same calendar month in other years: <em>calm</em> means less wind than usual at the wind farms, <em>cold</em> colder than usual in the cities, <em>dry</em> less rain than usual over the hydro catchments in the past four weeks.</p>
+        <h2>Are calm, cold, dry weeks more expensive?</h2>
+        <p class="sub">Weather is compared with the same calendar month in other years: <em>calm</em> means wind at the wind farms at least half a standard deviation below usual, <em>cold</em> the same for temperature in the cities, <em>dry</em> the same for rain over the hydro catchments in the past four weeks. Price is compared with the average for that island and calendar month. A week "with a spike" has at least one half hour at $300/MWh or more.</p>
       </header>
       <div class="legend" id="regime-legend"></div>
       <div class="chart" id="regime-chart" role="img" aria-label="Bar chart of weekly price relative to the monthly norm, by number of weather stress factors"></div>
@@ -67,7 +67,7 @@
     <section class="card">
       <header>
         <h2>Regional prices</h2>
-        <p class="sub">Average price at each grid node, relative to the national average for the year. The gap between nodes is the cost of moving power: losses, and congestion on the HVDC link and the North Island grid.</p>
+        <p class="sub">Average price at each grid node, relative to the average of all nodes for the year. The gap between nodes is the cost of moving power: losses, and congestion on the HVDC link and the North Island grid.</p>
       </header>
       <div class="row-controls">
         <label>Year <select id="map-year"></select></label>
@@ -84,7 +84,7 @@
     <section class="card">
       <header>
         <h2>Seasonal heatmap</h2>
-        <p class="sub">Average benchmark price by month and hour of the day (NZ time). Evening peaks in winter are when demand is highest and solar is gone.</p>
+        <p class="sub">Average benchmark price by month and hour of the day (NZ time). Prices follow the morning and evening demand peaks, and are highest in late autumn and winter, when demand rises and the hydro lakes are often low.</p>
       </header>
       <div class="segmented" role="radiogroup" aria-label="Island" id="heat-island"></div>
       <div class="chart" id="heatmap" role="img" aria-label="Heatmap of price by month and hour"></div>
@@ -107,7 +107,7 @@
     <section class="card">
       <header>
         <h2>What moves the price?</h2>
-        <p class="sub" id="drivers-sub">Change in the daily price for a one standard deviation change in each driver, holding the others and the month fixed. Bars show 95% intervals.</p>
+        <p class="sub" id="drivers-sub">Change in the daily price for a one standard deviation change in each driver, holding the others and the month fixed. Bars show 95% intervals. Demand is left out because cold weather works through it.</p>
       </header>
       <div class="segmented" role="radiogroup" aria-label="Island" id="drv-island"></div>
       <div class="chart" id="drivers" role="img" aria-label="Dot and whisker chart of price drivers"></div>
@@ -119,16 +119,17 @@
         <p class="sub">Prices are published as interim and become final within a few business days. This pipeline keeps every version (a type 2 slowly changing dimension) and counts the changes.</p>
       </header>
       <div class="table-wrap"><table id="revisions"></table></div>
+      <p class="note" id="revisions-note"></p>
     </section>
 
     <section class="card prose">
       <h2>About this data</h2>
       <ul>
-        <li><strong>Prices:</strong> final energy prices from the Electricity Authority's <a href="https://www.emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices">EMI datasets</a>, every grid node and half hour. Benchmarks are Otahuhu (OTA2201, Auckland) for the North Island and Benmore (BEN2201, Waitaki) for the South Island.</li>
+        <li><strong>Prices:</strong> final energy prices from the Electricity Authority's <a href="https://www.emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices">EMI datasets</a>, every grid node and half hour. The most recent days are interim until the final prices are published. Benchmarks are Otahuhu (OTA2201, Auckland) for the North Island and Benmore (BEN2201, Waitaki) for the South Island.</li>
         <li><strong>Generation and demand:</strong> EMI Generation_MD and Grid_export, published about five weeks after each month ends.</li>
-        <li><strong>Hydro storage:</strong> EMI Hydrological Modelling Dataset, released once a year; converted from cubic metres to GWh with approximate specific yields.</li>
+        <li><strong>Hydro storage:</strong> EMI Hydrological Modelling Dataset, released once a year; converted from cubic metres to GWh with approximate specific yields. "Normal" is the average for the same day of the year over the whole record, back to 1981.</li>
         <li><strong>Weather:</strong> <a href="https://open-meteo.com">Open-Meteo</a> (ERA5 reanalysis and the live forecast) at the main cities, wind farm clusters and hydro catchments.</li>
-        <li><strong>Caveats:</strong> past forecasts use reanalysis weather rather than what was forecast at the time. The driver analysis describes association, not cause. Pricing moved to real-time dispatch on 1 November 2022.</li>
+        <li><strong>Caveats:</strong> past forecasts use reanalysis weather rather than what was forecast at the time, which flatters them. The driver and weekly analyses describe association, not cause, and do not control for other changes over the period such as falling gas supply. Pricing moved to real-time dispatch on 1 November 2022.</li>
       </ul>
       <p class="source" id="source"></p>
     </section>

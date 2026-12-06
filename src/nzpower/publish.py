@@ -45,7 +45,8 @@ SITE_QUERIES = {
                spike_periods, round(load_temperature_c, 1) as temperature, round(wind_100m_ms, 2) as wind,
                round(catchment_precip_28d_mm) as rain_28d, round(storage_anomaly_pct, 3) as storage_anomaly,
                round(demand_gwh, 1) as demand_gwh, round(hydro_share, 3) as hydro_share,
-               round(wind_share, 3) as wind_share, round(thermal_share, 3) as thermal_share, season
+               round(wind_share, 3) as wind_share, round(thermal_share, 3) as thermal_share, season,
+               prices_final
         from marts.mart_daily_market
         order by island, trading_date
     """,
@@ -103,15 +104,16 @@ def export_site_data(out_dir: Path | str) -> None:
         n_rows, n_nodes, first, last = con.execute(
             "select count(*), count(distinct poc), min(trading_date), max(trading_date) from marts.fct_spot_prices"
         ).fetchone()
-        storage_end = con.execute(
-            "select max(storage_date) from intermediate.int_hydro__daily_storage"
-        ).fetchone()[0]
+        storage_start, storage_end = con.execute(
+            "select min(storage_date), max(storage_date) from intermediate.int_hydro__daily_storage"
+        ).fetchone()
         meta = {
             "generated_at": datetime.now(UTC).isoformat(timespec="minutes"),
             "price_rows": n_rows,
             "nodes": n_nodes,
             "first_date": _value(first),
             "last_date": _value(last),
+            "storage_from": _value(storage_start),
             "storage_until": _value(storage_end),
         }
         files = {"meta.json": meta} | {name: _rows(con, sql) for name, sql in SITE_QUERIES.items()}
