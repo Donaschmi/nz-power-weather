@@ -40,3 +40,24 @@ jobs:
           for (t,) in con.execute("select table_schema || '.' || table_name from information_schema.tables where table_schema = 'raw'").fetchall():
               print(t, con.execute(f"select count(*) from {t}").fetchone()[0])
           PY
+
+  # Builds the Airflow image and parses every DAG inside it, so an import
+  # error or a typo in a DAG fails CI instead of showing up in the UI.
+  airflow-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t nz-power-weather-airflow:ci .
+      - name: Parse DAGs
+        run: |
+          docker run --rm -v "$PWD/dags:/opt/airflow/dags" nz-power-weather-airflow:ci python -c "
+          try:
+              from airflow.dag_processing.dagbag import DagBag
+          except ImportError:
+              from airflow.models.dagbag import DagBag
+          bag = DagBag('/opt/airflow/dags', include_examples=False)
+          print(sorted(bag.dag_ids))
+          assert not bag.import_errors, bag.import_errors
+          assert len(bag.dag_ids) == 5
+          "
