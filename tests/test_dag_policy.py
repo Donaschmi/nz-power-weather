@@ -1,4 +1,4 @@
-"""Lessons from the first project, enforced on every DAG file.
+"""Pipeline defaults, checked on every DAG file.
 
 These read the DAG files with ``ast`` instead of importing them, so the test
 needs no Airflow install and runs in the same quick unit-test job.
