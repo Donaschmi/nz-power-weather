@@ -1,0 +1,27 @@
+[project]
+name = "nzpower"
+version = "0.1.0"
+description = "Extract-and-load code for the NZ power prices vs weather pipeline"
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.1", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "dbt-duckdb>=1.9", "pandas>=2.2", "numpy>=1.26", "holidays>=0.60"]
+dashboard = ["streamlit>=1.38", "altair>=5", "pandas>=2.2"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
