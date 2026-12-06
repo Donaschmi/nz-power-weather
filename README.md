@@ -9,9 +9,58 @@ Python extract and load into DuckDB, orchestrated by Airflow 3, modelled
 with dbt, refreshed daily by GitHub Actions and published as a static site
 and a Streamlit dashboard.
 
-**Live site:** https://donaschmi.github.io/nz-power-weather/
+**Live site:** https://donaschmi.github.io/nz-power-weather/ (refreshed daily)
 
-<!-- FINDINGS -->
+## Findings
+
+Based on 29 million half-hourly prices at 257 nodes from January 2020 to
+December 2026, with hydro storage to the end of 2025. Prices are in NZD per
+MWh; "normal" means the average for that island and calendar month.
+
+**Dry is what matters most.** Hydro storage below normal for the date is the
+strongest single signal. Daily prices correlate with the storage anomaly at
+−0.58 in the North Island and −0.62 in the South Island. In the drivers
+regression (month effects removed), one standard deviation less storage
+goes with prices about 42% higher in the North Island and 51% higher in the
+South, holding demand, wind, rain and temperature fixed.
+
+**Calm, cold, dry weeks are the expensive ones, but cold alone is not.**
+Weeks are classed as calm (low wind at the wind farms), cold (low temperature
+at the load centres) and dry (low storage for the date).
+
+| Week type | NI weeks | NI price vs normal | SI weeks | SI price vs normal |
+|---|---:|---:|---:|---:|
+| none of the three | 122 | −22% | 115 | −18% |
+| cold only | 46 | −13% | 53 | −33% |
+| calm only | 49 | −1% | 47 | −7% |
+| dry only | 44 | +26% | 45 | +20% |
+| calm + dry | 28 | +29% | 28 | +36% |
+| calm + cold + dry | 21 | +37% | 21 | +43% |
+
+In calm, cold, dry weeks, 12% of North Island half hours were spikes above
+$300, against 4% in weeks with none of the three.
+
+**Wind and rain help at the margin.** One standard deviation more wind at
+100 m goes with prices 15–18% lower; four weeks of heavy catchment rain,
+about 18% lower.
+
+**August 2024 was the extreme.** The 20 highest-priced island days since
+2020 all fall in 2–11 August 2024 apart from one, at $600–880 average for
+the day. Storage then was about 50% below normal and wind was light. 2024
+averaged $200 in the North Island, against $129 in 2023. The other dry
+stretch, February to June 2021, ran at $240–280 a month in the South Island
+with storage 30–40% below normal.
+
+**Prices follow the evening peak.** The most expensive hour is 6 pm, highest
+in May (North Island $267 on average), as autumn demand rises before winter
+inflows arrive.
+
+**A simple next-day forecast does not beat "same as yesterday".** A ridge
+regression on weather, storage and recent prices, retrained monthly and
+tested walk-forward, has a mean absolute error of $30 in the North Island,
+against $30 for yesterday's price and $53 for the same day last week. Daily
+prices are persistent enough that yesterday is a strong baseline; the model
+beats it only in 2022 and 2026 (by 4–16%).
 
 ## Architecture
 
