@@ -1,0 +1,26 @@
+version: 2
+
+snapshots:
+  - name: snap_final_prices
+    description: >
+      History of every price in the recent window (SCD type 2). A price first
+      loaded as interim and later replaced by its final value has two rows:
+      the interim one with dbt_valid_to set, and the final one current.
+      Rows that leave the window are kept as they were (hard_deletes: ignore).
+    relation: ref('int_prices__recent_window')
+    config:
+      unique_key: [poc, trading_date, trading_period]
+      strategy: check
+      check_cols: [price_nzd_mwh, price_status]
+      hard_deletes: ignore
+
+  - name: snap_nodes
+    description: >
+      History of grid node reference data (SCD type 2): renamed nodes, new
+      coordinates or a change of region each close the old row and open a new one.
+    relation: ref('stg_emi__nodes')
+    config:
+      unique_key: poc
+      strategy: check
+      check_cols: [node_name, island, zone, region, latitude, longitude]
+      hard_deletes: invalidate
