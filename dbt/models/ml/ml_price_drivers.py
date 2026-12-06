@@ -39,21 +39,21 @@ def newey_west(x: np.ndarray, resid: np.ndarray, lags: int) -> np.ndarray:
     return bread @ s @ bread * n / (n - x.shape[1])
 
 
-OUTPUT_DTYPES = {
-    "island": "string",
-    "driver": "string",
-    "description": "string",
-    "coef": "float64",
-    "std_err": "float64",
-    "t_stat": "float64",
-    "pct_effect": "float64",
-    "pct_effect_low": "float64",
-    "pct_effect_high": "float64",
-    "unit": "string",
-    "n_days": "int64",
-    "r_squared": "float64",
-    "first_date": "datetime64[ns]",
-    "last_date": "datetime64[ns]",
+OUTPUT_SCHEMA = {
+    "island": "varchar",
+    "driver": "varchar",
+    "description": "varchar",
+    "coef": "double",
+    "std_err": "double",
+    "t_stat": "double",
+    "pct_effect": "double",
+    "pct_effect_low": "double",
+    "pct_effect_high": "double",
+    "unit": "varchar",
+    "n_days": "bigint",
+    "r_squared": "double",
+    "first_date": "date",
+    "last_date": "date",
 }
 
 
@@ -97,6 +97,12 @@ def drivers_for(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def empty_relation(session, schema: dict[str, str]):
+    """A typed, zero-row relation: pandas cannot express an empty DATE column."""
+    cols = ", ".join(f"null::{t} as {c}" for c, t in schema.items())
+    return session.sql(f"select {cols} where false")
+
+
 def model(dbt, session):
     dbt.config(materialized="table")
     daily = dbt.ref("mart_daily_market").df()
@@ -110,5 +116,5 @@ def model(dbt, session):
             frames.append(res)
     if not frames:
         # Under 60 complete days: keep the full schema so the site and dashboard still read it.
-        return pd.DataFrame({c: pd.Series(dtype=t) for c, t in OUTPUT_DTYPES.items()})
+        return empty_relation(session, OUTPUT_SCHEMA)
     return pd.concat(frames, ignore_index=True)

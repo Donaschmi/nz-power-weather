@@ -87,6 +87,12 @@ def walk_forward(df: pd.DataFrame) -> pd.DataFrame:
     return result.rename(columns={"price_lag1": "pred_naive", "price_lag7": "pred_seasonal_naive"})
 
 
+def empty_relation(session, schema: dict[str, str]):
+    """A typed, zero-row relation: pandas cannot express an empty DATE column."""
+    cols = ", ".join(f"null::{t} as {c}" for c, t in schema.items())
+    return session.sql(f"select {cols} where false")
+
+
 def model(dbt, session):
     dbt.config(materialized="table")
     features = dbt.ref("int_forecast__features").df()
@@ -95,20 +101,20 @@ def model(dbt, session):
 
     frames = [walk_forward(g) for _, g in features.groupby("island")]
     frames = [f for f in frames if not f.empty]
-    dtypes = {
-        "island": "string",
-        "target_date": "datetime64[ns]",
-        "actual_price_nzd_mwh": "float64",
-        "pred_model": "float64",
-        "pred_naive": "float64",
-        "pred_seasonal_naive": "float64",
-        "train_days": "int64",
-        "is_future": "bool",
+    schema = {
+        "island": "varchar",
+        "target_date": "date",
+        "actual_price_nzd_mwh": "double",
+        "pred_model": "double",
+        "pred_naive": "double",
+        "pred_seasonal_naive": "double",
+        "train_days": "bigint",
+        "is_future": "boolean",
     }
-    columns = list(dtypes)
+    columns = list(schema)
     if not frames:
         # Too little history for a first test month: keep the schema so downstream models still build.
-        return pd.DataFrame({c: pd.Series(dtype=t) for c, t in dtypes.items()})
+        return empty_relation(session, schema)
     out = pd.concat(frames, ignore_index=True)
     last_actual = out.loc[out["actual_price_nzd_mwh"].notna(), "target_date"].max()
     out["is_future"] = out["target_date"] > last_actual
