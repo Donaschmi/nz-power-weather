@@ -1,0 +1,123 @@
+name: Refresh data and publish site
+
+# Production refresh for the public website. It runs the same Python loaders
+# and dbt project as the Airflow DAGs, on a GitHub-hosted runner.
+#
+# State between runs lives on the `raw-data` release as Parquet: the raw
+# tables (the source of truth) and the dbt snapshots (history that raw alone
+# cannot rebuild). Everything else is rebuilt by dbt on every run.
+
+on:
+  schedule:
+    - cron: "37 4 * * *" # 16:37 NZST / 17:37 NZDT, after the day's interim prices are out
+  workflow_dispatch:
+    inputs:
+      backfill_from:
+        description: "Reload EMI history from this month (YYYY-MM). Empty: recent data only."
+        required: false
+        default: ""
+
+permissions:
+  contents: write # update the raw-data release
+  issues: write # open a data quality alert
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  NZPOWER_DUCKDB_PATH: ${{ github.workspace }}/data/warehouse.duckdb
+  DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+  GH_TOKEN: ${{ github.token }}
+  FIRST_MONTH: "2020-01"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240 # the first run back-fills from FIRST_MONTH
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -e ".[dev]"
+
+      - name: Restore warehouse state
+        id: restore
+        run: |
+          if gh release download raw-data --pattern '*.parquet' --dir state; then
+            python -m nzpower load-raw state
+            echo "restored=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No raw-data release yet: full backfill"
+            echo "restored=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Load new data
+        env:
+          BACKFILL_FROM: ${{ inputs.backfill_from }}
+          RESTORED: ${{ steps.restore.outputs.restored }}
+        run: |
+          if [ -n "$BACKFILL_FROM" ]; then
+            python -m nzpower backfill --start "$BACKFILL_FROM"
+          elif [ "$RESTORED" != "true" ]; then
+            python -m nzpower backfill --start "$FIRST_MONTH"
+          else
+            python -m nzpower nodes
+            python -m nzpower hydro
+            python -m nzpower month "$(date -u -d 'last month' +%Y-%m)"
+            python -m nzpower recent
+          fi
+
+      # Tests run before anything is published: bad data never reaches the site.
+      - name: dbt build
+        working-directory: dbt
+        run: dbt build --profiles-dir .
+
+      - name: dbt source freshness
+        id: freshness
+        working-directory: dbt
+        continue-on-error: true
+        run: dbt source freshness --profiles-dir .
+
+      - name: Save warehouse state
+        run: |
+          python -m nzpower dump-raw state-out
+          gh release view raw-data >/dev/null 2>&1 || \
+            gh release create raw-data --title "Raw data" \
+              --notes "Raw tables and dbt snapshots of the pipeline, updated by the publish workflow. Not a software release."
+          gh release upload raw-data state-out/*.parquet --clobber
+
+      - name: Export site data
+        run: python -m nzpower export-site site/data
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Data quality alert
+        if: failure() || steps.freshness.outcome == 'failure'
+        run: |
+          title="Data quality alert: publish run ${{ github.run_id }}"
+          body="The scheduled refresh failed a dbt test or a source freshness check. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh issue create --title "$title" --body "$body" --label data-quality || gh issue create --title "$title" --body "$body"
+
+  # Deploy is its own job: the Pages artifact is fully registered before
+  # deploy-pages looks for it, and a failed deploy can be retried with
+  # "Re-run failed jobs" without reloading any data.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
