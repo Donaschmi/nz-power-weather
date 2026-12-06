@@ -51,7 +51,7 @@ jobs:
         run: docker build -t nz-power-weather-airflow:ci .
       - name: Parse DAGs
         run: |
-          docker run --rm -e AIRFLOW__CORE__LOAD_EXAMPLES=false -v "$PWD/dags:/opt/airflow/dags" nz-power-weather-airflow:ci python -c "
+          docker run --rm -e AIRFLOW__CORE__LOAD_EXAMPLES=false -e PYTHONPATH=/opt/airflow/dags -v "$PWD/dags:/opt/airflow/dags" nz-power-weather-airflow:ci python -c "
           try:
               from airflow.dag_processing.dagbag import DagBag
           except ImportError:
