@@ -1,0 +1,8 @@
+Current flag,NSP,NSP replaced by,POC code,Network participant,Embedded under POC code,Embedded under network participant,Reconciliation type,X flow,I flow,Description,NZTM easting,NZTM northing,Network reporting region ID,Network reporting region,Zone,Island,Start date,Start TP,End date,End TP,SB ICP,Balancing code,MEP,Responsible participant,Certification expiry,Metering information exemption expiry date
+1,HLY2201GENEGG,,HLY2201,GENE,,,GG,1,1,HUNTLY,1790105,5842869,7,Waikato (WEL Networks),CNI,NI,2008-05-01,1,,,,HLY2201GENEG,ACCM,GENE,2027-04-22,
+1,MAN2201MERIGG,,MAN2201,MERI,,,GG,1,1,MANAPOURI,1153098,4943235,38,Southland (The Power Company),LSI,SI,2008-05-01,1,,,,MAN2201MERIG,MERG,MERI,2028-11-25,
+1,SFD2201CTCTGG,,SFD2201,CTCT,,,GG,1,1,STRATFORD,1713803,5645310,19,Taranaki (Powerco),LNI,NI,2010-08-01,1,,,,SFD2201CTCTG,ACCM,CTCT,2027-06-24,
+1,TWI2201NZASGN,,TWI2201,NZAS,,,GN,1,0,TIWAI POINT,1247069,4830103,38,Southland (The Power Company),LSI,SI,2013-09-09,1,,,0000000010AS4CC,TIWAINZASG,TPNZ,TPNZ,2027-08-03,
+1,WKM2201MRPLGG,,WKM2201,MRPL,,,GG,1,1,WHAKAMARU,1844481,5743971,9,King Country (The Lines Company),CNI,NI,2008-05-01,1,,,,WKM2201MRPLG,MRPL,MRPL,2028-03-01,
+1,WKM2201TUARGN,,WKM2201,TUAR,,,GN,1,1,WHAKAMARU,1844481,5743971,9,King Country (The Lines Company),CNI,NI,2008-05-01,1,,,TBA,WKM2201TUARG,MRPL,MRPL,2027-10-09,
+2680

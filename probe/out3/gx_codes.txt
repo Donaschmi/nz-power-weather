@@ -1,0 +1,4 @@
+    868 GD,kWh,X,F
+   1643 GG,kWh,X,F
+   5084 GN,kWh,X,F
+      1 Generation_Type,Unit_Measure,Flow_Direction,Status

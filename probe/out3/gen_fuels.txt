@@ -1,0 +1,15 @@
+      5 Coal,Thrml
+     31 Diesel,Thrml
+     93 ELE,BAT
+      1 Fuel_Code,Tech_Code
+     62 GEO,GEO
+     93 Gas,Cogen
+     93 Gas,Thrml
+    434 Geo,Geo
+    124 HYD,HYD
+   1239 Hydro,Hydro
+    279 SOL,PV
+    124 Solar,Solar
+     62 WIN,ONW
+    434 Wind,Wind
+     31 Wood,Cogen
