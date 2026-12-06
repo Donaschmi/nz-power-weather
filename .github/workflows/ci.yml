@@ -8,6 +8,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      NZPOWER_DUCKDB_PATH: ${{ github.workspace }}/data/ci.duckdb
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
     steps:
       - uses: actions/checkout@v4
 
@@ -25,21 +28,24 @@ jobs:
       - name: Unit tests
         run: pytest -q
 
-      # Smoke test against the real sources: the parsers are unit-tested on
-      # saved files, this catches upstream format changes.
-      - name: Load real data (one month of EMI files, nodes, a week of weather)
-        env:
-          NZPOWER_DUCKDB_PATH: ${{ github.workspace }}/data/ci.duckdb
+      # End to end against the real sources: the parsers are unit-tested on
+      # saved files, this catches upstream format changes. A month of EMI
+      # files plus the last few days, then every dbt model and test.
+      - name: Load real data
         run: |
           python -m nzpower nodes
+          python -m nzpower hydro
           python -m nzpower month 2026-10
-          python -m nzpower weather --start 2026-10-01 --end 2026-10-07
-          python - <<'PY'
-          import duckdb
-          con = duckdb.connect("data/ci.duckdb", read_only=True)
-          for (t,) in con.execute("select table_schema || '.' || table_name from information_schema.tables where table_schema = 'raw'").fetchall():
-              print(t, con.execute(f"select count(*) from {t}").fetchone()[0])
-          PY
+          python -m nzpower weather --start 2026-10-01 --end 2026-10-31
+          python -m nzpower recent --days 5
+
+      - name: dbt build
+        working-directory: dbt
+        run: dbt build --profiles-dir .
+
+      - name: dbt source freshness
+        working-directory: dbt
+        run: dbt source freshness --profiles-dir .
 
   # Builds the Airflow image and parses every DAG inside it, so an import
   # error or a typo in a DAG fails CI instead of showing up in the UI.
