@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Unit tests
+        run: pytest -q
+
+      # Smoke test against the real sources: the parsers are unit-tested on
+      # saved files, this catches upstream format changes.
+      - name: Load real data (one month of EMI files, nodes, a week of weather)
+        env:
+          NZPOWER_DUCKDB_PATH: ${{ github.workspace }}/data/ci.duckdb
+        run: |
+          python -m nzpower nodes
+          python -m nzpower month 2026-10
+          python -m nzpower weather --start 2026-10-01 --end 2026-10-07
+          python - <<'PY'
+          import duckdb
+          con = duckdb.connect("data/ci.duckdb", read_only=True)
+          for (t,) in con.execute("select table_schema || '.' || table_name from information_schema.tables where table_schema = 'raw'").fetchall():
+              print(t, con.execute(f"select count(*) from {t}").fetchone()[0])
+          PY
