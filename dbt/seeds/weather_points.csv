@@ -1,0 +1,13 @@
+point_id,name,role,island,latitude,longitude
+akl,Auckland,load,NI,-36.85,174.76
+ham,Hamilton,load,NI,-37.79,175.28
+wlg,Wellington,load,NI,-41.29,174.78
+chc,Christchurch,load,SI,-43.53,172.64
+dud,Dunedin,load,SI,-45.87,170.5
+wind_manawatu,Manawatu / Tararua wind farms,wind,NI,-40.32,175.8
+wind_taranaki,South Taranaki wind farms,wind,NI,-39.8,174.55
+wind_southland,Southland wind farms,wind,SI,-45.75,168.4
+hydro_waitaki,"Waitaki headwaters (Tekapo, Pukaki, Ohau)",hydro,SI,-43.6,170.2
+hydro_clutha,"Clutha headwaters (Hawea, Wanaka)",hydro,SI,-44.3,169.1
+hydro_manapouri,Manapouri / Te Anau catchment,hydro,SI,-45.35,167.5
+hydro_waikato,Lake Taupo catchment,hydro,NI,-38.95,175.75

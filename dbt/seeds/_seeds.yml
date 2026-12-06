@@ -1,0 +1,45 @@
+version: 2
+
+seeds:
+  - name: reference_nodes
+    description: >
+      The four benchmark grid nodes. They are transmission buses, not
+      metering points, so the supply points table does not list them;
+      coordinates here are approximate substation positions, for the map.
+    columns:
+      - name: poc
+        data_tests: [unique, not_null]
+
+  - name: weather_points
+    description: Where weather is sampled. Kept in sync with nzpower.config.WEATHER_POINTS by a unit test.
+    columns:
+      - name: point_id
+        data_tests: [unique, not_null]
+      - name: role
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [load, wind, hydro]
+
+  - name: fuel_codes
+    description: Maps EMI's inconsistent fuel spellings (Hydro / HYD, Wind / WIN, ...) to one fuel group.
+    columns:
+      - name: fuel_code
+        data_tests: [unique, not_null]
+
+  - name: hydro_lakes
+    description: >
+      Storage lakes and their approximate specific yield: the GWh one
+      million cubic metres of water makes on its way through every
+      downstream station, estimated as cumulative head x 9.81 x 0.9
+      efficiency / 3600 (about 0.00245 GWh per Mm3 per metre of head).
+      Approximate; national storage anomalies are insensitive to it.
+    columns:
+      - name: lake_code
+        data_tests: [unique, not_null]
+
+  - name: nz_public_holidays
+    description: National public holidays 2019-2027, from `python -m nzpower holidays-seed`.
+    columns:
+      - name: holiday_date
+        data_tests: [unique, not_null]

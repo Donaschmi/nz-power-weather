@@ -1,0 +1,56 @@
+name: nz_power_weather
+version: "1.0.0"
+config-version: 2
+profile: nz_power_weather
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+vars:
+  # Incremental models re-process this many trailing days on every run.
+  # Interim prices become final within a few business days, so 14 days
+  # covers every revision with room to spare.
+  lookback_days: 14
+  # The snapshot of prices only watches recent days: older prices are final
+  # and never change, so comparing them on every run would be wasted work.
+  snapshot_window_days: 21
+  # A trading period "spikes" above this price. Typical prices in 2024-2026
+  # were $100-200/MWh; $300 is roughly the 95th percentile.
+  spike_threshold_nzd_mwh: 300
+  # A week counts as calm, cold or dry when its anomaly (z-score against the
+  # same calendar month in other years) is below this.
+  regime_z_threshold: -0.5
+
+models:
+  nz_power_weather:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  nz_power_weather:
+    +schema: reference
+
+snapshots:
+  nz_power_weather:
+    +schema: snapshots
+
+data_tests:
+  nz_power_weather:
+    +store_failures: true  # failing rows land in a table you can query
+    +schema: test_failures

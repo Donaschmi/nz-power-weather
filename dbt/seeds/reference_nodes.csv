@@ -1,0 +1,5 @@
+poc,node_name,island,region,latitude,longitude,role
+OTA2201,Otahuhu (Auckland),NI,Auckland,-36.948,174.842,North Island benchmark: the main Auckland load node
+HAY2201,Haywards (Wellington),NI,Wellington,-41.150,174.975,Wellington load and the north end of the HVDC link
+ISL2201,Islington (Christchurch),SI,Canterbury,-43.535,172.519,Christchurch load
+BEN2201,Benmore,SI,Waitaki,-44.568,170.198,South Island benchmark: the Waitaki hydro scheme and the south end of the HVDC link
