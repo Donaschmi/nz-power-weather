@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: ml_price_forecast
+    description: >
+      Walk-forward next-day forecasts of the daily average benchmark price,
+      with the naive and seasonal-naive baselines for the same days. The
+      latest row per island (is_future) is tomorrow's forecast.
+    config:
+      schema: marts
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, target_date]
+    columns:
+      - name: pred_model
+        data_tests:
+          - not_null
+          - within_range:
+              arguments: {min_value: 0, max_value: 20000}
+
+  - name: ml_price_drivers
+    description: >
+      Regression of log daily price on its drivers per island, with
+      Newey-West standard errors. pct_effect is the price change for one
+      standard deviation of the driver (or yes vs no for flags).
+    config:
+      schema: marts
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, driver]
+
+  - name: mart_forecast_scores
+    description: MAE, RMSE and skill against both baselines, per island, method and year.
+    config:
+      schema: marts
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [island, period, method]
